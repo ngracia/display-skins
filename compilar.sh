@@ -17,7 +17,7 @@ fi
 "$BT/aapt2" compile --dir res -o build/res.zip
 "$BT/aapt2" link --java build/r -I "$JAR" --manifest AndroidManifest.xml -o build/base.apk build/res.zip
 "${J}javac" -Xlint:all,-options,-deprecation,-serial --release 11 -cp "$JAR" -d build/clases $(find src build/r -name '*.java')
-"$BT/d8" --release --min-api 31 --lib "$JAR" --output build/dex $(find build/clases -name '*.class')
+"$BT/d8" --release --min-api 29 --lib "$JAR" --output build/dex $(find build/clases -name '*.class')
 cp skins/*.zip build/apk/assets/skins/
 (cd build/apk/assets/skins && ls *.zip > index.txt)
 (cd build/apk && zip -q -0 ../base.apk assets/skins/*)
