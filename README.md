@@ -11,14 +11,25 @@ Skins and startup images for the aftermarket **instrument display that sits behi
 | | What you need | What you get | Status |
 |---|---|---|---|
 | **Display alone** | An Android phone on the same Wi-Fi as the display | Every skin, with the data the display already gets from the car | New in 1.2. Tested with a simulated display, **not yet on a real one** |
-| **With Screenmate One** | Screenmate One with [Screenmate Plus](https://github.com/ngracia/screenmate-plus) | The same, plus smoother power, temperatures, charging, cruise speed and turn signal cameras | Works |
+| **With Screenmate One** | Screenmate One **and the [Screenmate Plus](https://github.com/ngracia/screenmate-plus) app. Both are needed** | The same, plus smoother power, temperatures, charging, cruise speed, [turn signal cameras](#turn-signal-cameras) and the [front camera on Screenmate](#front-camera-on-screenmate) | Works. The front camera needs a Screenmate Plus newer than the published 0.16 |
 | **With S3XY Commander** | S3XY Commander plugged into the car | Extra car data, in a similar way to how the S3XY Dash gets its data from the Commander. **No cameras and no map** | **Planned. Not available yet** |
 
 The skins are the same in the three cases. What changes is how much data reaches them.
 
+### Why Screenmate Plus is needed
+
+**Screenmate One alone sends nothing to the display.** Screenmate Plus is the app that does it: it creates the private Wi-Fi link, reads the car data and the pictures, and sends them. Display Skins only changes the look.
+
+| App | What it does |
+|---|---|
+| **Display Skins** (this one) | Puts skins and startup images on the display |
+| **[Screenmate Plus](https://github.com/ngracia/screenmate-plus)** | Sends the car data and the turn signal cameras to the display, and shows the display's front camera on Screenmate |
+
+Without Screenmate Plus, or with its **Steering wheel display** option off, the display behaves as if there were no Screenmate.
+
 ## What works without Screenmate
 
-| Data | Display alone | With Screenmate | With Commander (planned) |
+| Data | Display alone | With Screenmate and Screenmate Plus | With Commander (planned) |
 |---|:---:|:---:|:---:|
 | Speed, gear, speed limit | ✓ | ✓ | ✓ |
 | Battery level, range | ✓ | ✓ | ✓ |
@@ -29,7 +40,8 @@ The skins are the same in the three cases. What changes is how much data reaches
 | Battery and cabin temperature | Hidden | ✓ | To be studied |
 | Charging power and time left | Hidden | ✓ | To be studied |
 | Cruise set speed, automatic high beam, hands-on-wheel warning | Hidden | ✓ | To be studied |
-| Turn signal cameras | Hidden | ✓ | ✕ |
+| Turn signal cameras, on the display | Hidden | ✓ | ✕ |
+| Front camera, if you have one wired to the display | On the display | On Screenmate's screen, needs a version after 0.16 | On the display |
 | Map, next turn, arrival | Hidden | **In development** | ✕ |
 
 When something has no data, the skin still installs and works: that part is hidden, or taken from the display itself as with the power.
@@ -44,6 +56,80 @@ When something has no data, the skin still installs and works: that part is hidd
 | **The other 12** | Speed, battery, tyres, trip, consumption graph | Power, used, recovered | Temperatures, charging, cruise speed, cameras |
 
 The app shows this same list when you open each skin.
+
+## Cameras, with Screenmate and Screenmate Plus
+
+*The pictures in this section are drawings, not photos.*
+
+### Turn signal cameras
+
+**When you turn on an indicator, the display shows the camera of that side**, and hides it when you turn the indicator off. It uses the car's own cameras: there is nothing to install.
+
+| Left, Classic | Right, Classic |
+|---|---|
+| ![Left turn signal camera in the Classic look](docs/turn-left-classic.jpg) | ![Right turn signal camera in the Classic look](docs/turn-right-classic.jpg) |
+
+| Left, Plaid v15 | Right, Plaid road |
+|---|---|
+| ![Left turn signal camera in Plaid v15](docs/turn-left-plaid15.jpg) | ![Right turn signal camera in Plaid road](docs/turn-right-plaidroad.jpg) |
+
+**Where it appears**
+
+| Skin | Left | Right | Shape |
+|---|---|---|---|
+| **Classic + map and the other 12** | Left side, over battery and consumption | Right side, over the map or the car | Rounded rectangle |
+| **Plaid v15** | Left side, over the map | Right side | Mirror with soft edges and a green arrow |
+| **Plaid road** | Left side, over the map | In the centre, over the road, so the speed stays visible | Mirror with soft edges and a green arrow |
+
+The speed is never covered.
+
+**How it works:** Tesla shows its side camera on the car's screen when you indicate. Screenmate Plus finds that window in the picture, cuts out only the camera and sends it to the display. Measured while parked, the first picture takes about half a second and then it runs at about 30 pictures a second.
+
+**To turn it on**
+
+1. In Tesla's settings, turn on the blind spot camera that opens with the indicators.
+2. In Screenmate Plus, turn on **Steering wheel display**.
+3. Optional: turn off Screenmate's own turn signal camera window, to see it only on the display.
+
+**Limits**
+
+- It needs a skin or our v29 look. The display's factory pages do not have it.
+- If Tesla does not show its camera, there is nothing to send.
+- The right-hand picture has failed at times.
+- The mirror shape of the Plaid skins has not been seen with real indicators yet.
+
+### Front camera on Screenmate
+
+**Shows on Screenmate's big screen the front camera that is wired to the steering wheel display**, next to Tesla's side and rear cameras, when you are moving slowly.
+
+![The front camera goes from the display to Screenmate](docs/front-camera.jpg)
+
+**What you need, besides Screenmate and Screenmate Plus:** a front camera connected to the display's own camera input. Many of these displays offer one as an accessory. Tesla's front camera is not used.
+
+**When it appears**
+
+| Situation | What happens |
+|---|---|
+| You select **D** while stopped | The front camera appears together with Tesla's cameras |
+| You go above **20 km/h** | It goes away by itself |
+| You slow down below **10 km/h** | It comes back |
+| You are in **R** | Rear view first. Tap the picture to switch between rear and front |
+| You press the **camera button** on the steering wheel | Shows or hides it, along with Tesla's cameras |
+| You select **P** | It closes |
+
+When Tesla shows nearby obstacles, its obstacle map is shown with it.
+
+**How it works:** the display reads its camera and sends the pictures to Screenmate over the private Wi-Fi link, at 960 x 540 and about 25 pictures a second. While it is used this way, the display does not open its own camera page, so the speed stays visible. Without Screenmate, the camera can still be seen on the display itself.
+
+**To turn it on:** in Screenmate Plus, turn on **Steering wheel display** and then **Front camera from the display**.
+
+**Limits**
+
+- **It is not in the published Screenmate Plus 0.16.** It works in our test version and will come in a later one.
+- To open Tesla's cameras when you select D, Screenmate Plus taps the **Camera** icon on Tesla's bar, so that icon must be there.
+- A weak Wi-Fi signal can make the picture less smooth.
+
+**Both cameras are an aid, not a safety system.** The pictures arrive with some delay: always use your mirrors and look around. No picture is saved or sent to the Internet.
 
 ## Which displays it is for
 
@@ -251,7 +337,7 @@ The display's own Wi-Fi has no Internet. If the phone asks whether to stay conne
 
 ### On Screenmate One
 
-1. Install [Screenmate Plus](https://github.com/ngracia/screenmate-plus) and turn on **Steering wheel display**. It makes the private Wi-Fi link to the display.
+1. **Install [Screenmate Plus](https://github.com/ngracia/screenmate-plus) first. It is required**, and turn on **Steering wheel display**. It makes the private Wi-Fi link to the display; without it, Display Skins cannot reach the display from Screenmate.
 2. Turn on **USB debugging** and **Allow rooted debugging** in Developer options.
 3. Copy `display-skins.apk` to Screenmate, open it and allow the install.
 4. Open **Display Skins**. When Screenmate asks **"Allow USB debugging?"**, tick **Always allow** and accept. If the question does not appear, restart Screenmate and open the app again.
