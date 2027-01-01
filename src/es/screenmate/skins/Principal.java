@@ -364,10 +364,10 @@ public final class Principal extends Activity {
     /** Que se vera y que no si no hay Screenmate. */
     private void datos(LinearLayout t, String[] k) {
         boolean hay = !movil || enlace.equals("si");
-        TextView a = texto("Without Screenmate", 18, TEXTO, true);
+        TextView a = texto("Without Screenmate and Screenmate Plus", 18, TEXTO, true);
         a.setPadding(0, px(14), 0, px(2));
         t.addView(a);
-        if (hay) t.addView(texto("Screenmate is connected, so you get everything. Without it:", 15, SUAVE, false));
+        if (hay) t.addView(texto("Screenmate is connected with Screenmate Plus, so you get everything. Without them:", 15, SUAVE, false));
         t.addView(texto("✓  " + Datos.siempre(), 15, 0xFF8FDDB0, false));
         String d = Datos.distinto(k[4]);
         if (!d.isEmpty()) t.addView(texto("≈  " + d, 15, 0xFFFFC46B, false));
