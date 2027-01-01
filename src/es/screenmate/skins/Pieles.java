@@ -15,9 +15,16 @@ import java.util.Map;
  */
 public final class Pieles {
     static final String CARPETA = "/tmp/smskin";
-    static final File COPIA = new File("/data/local/tmp/display-skins");
-    /** La pantalla, en la red propia que monta Screenmate Plus. */
-    private static final String PANTALLA = "10.77.0.2";
+    static File COPIA = new File("/data/local/tmp/display-skins");
+    /** La pantalla, en la red propia que monta Screenmate Plus. Movil pone aqui la que encuentra en la wifi. */
+    static volatile String PANTALLA = "10.77.0.2";
+
+    interface Parado { void mirar() throws Exception; }
+
+    /** Como se sabe que el coche esta aparcado: lo dice el Screenmate o, desde un movil, la propia pantalla. */
+    static volatile Parado parado = () -> {
+        if (!Pantalla.quieto(Coche.senal(Coche.MARCHA), Coche.velocidad())) throw new IOException(Marcha.APARCA);
+    };
 
     private Pieles() {}
 
@@ -26,7 +33,7 @@ public final class Pieles {
         COPIA.mkdirs();
         // De una en una: dos a la vez se pisarian los archivos en la pantalla. Si el proceso muere, Android suelta el cerrojo.
         try (java.io.RandomAccessFile f = new java.io.RandomAccessFile(new File(COPIA, "lock"), "rw"); java.nio.channels.FileLock l = f.getChannel().lock()) {
-            r = "ok " + hacer(a);
+            r = "ok " + hacer(a, System.out);
         } catch (Exception e) {
             r = "error " + (e.getMessage() == null ? e.toString() : e.getMessage());
         }
@@ -35,9 +42,9 @@ public final class Pieles {
         Runtime.getRuntime().halt(0);
     }
 
-    private static String hacer(String[] a) throws Exception {
+    static String hacer(String[] a, java.io.PrintStream sale) throws Exception {
         switch (a[0]) {
-            case "lista": return lista();
+            case "lista": return lista(sale);
             case "probar": return probar(a[1]);
             case "adelantar":
                 aparcado();
@@ -54,26 +61,21 @@ public final class Pieles {
                 Bloque.poner(PANTALLA, 5555, skin(a[1]), Pieles::aparcado);
                 return "";
             case "arrancada": return arrancada();
+            case "actualiza": return actualiza(PANTALLA, 5555);
+            case "enlace": return enlace() ? "si" : "no";
             default: throw new IllegalArgumentException(a[0]);
         }
     }
 
     private static Pantalla pantalla() throws Exception { return new Pantalla(PANTALLA, 5555); }
 
-    private static String vez(String v) {
-        if (!v.matches("\\d{1,15}")) throw new IllegalArgumentException("vez");
-        return v;
-    }
-
     /** Sin la marcha confirmada en P y parado no se toca la pantalla. */
-    private static void aparcado() throws Exception {
-        if (!Pantalla.quieto(Coche.senal(Coche.MARCHA), Coche.velocidad())) throw new IOException("Park the car first (P). Nothing was changed");
-    }
+    private static void aparcado() throws Exception { parado.mirar(); }
 
     private static PublicKey clave() throws Exception { return Piel.clave(Piel.CLAVE); }
 
     /** Las baja si hay Internet; si no, enseña las que ya estaban. Una linea por skin, y al final el motivo si no se pudo mirar. */
-    private static String lista() throws Exception {
+    private static String lista(java.io.PrintStream sale) throws Exception {
         COPIA.mkdirs();
         Descarga.incluidas(COPIA);
         String aviso = "";
@@ -91,13 +93,13 @@ public final class Pieles {
                     Piel p = Piel.leer(Files.readAllBytes(x.toPath()), clave());
                     if (!x.getName().equals(p.id + ".zip")) continue;
                     for (Map.Entry<String, Piel.Pieza> q : p.fotos.entrySet()) guardar(new File(COPIA, p.id + "-" + q.getKey()), q.getValue().datos);
-                    l.add((p.arranque ? "boot=" : "skin=") + p.id + "\t" + p.version + "\t" + p.titulo + "\t" + p.texto);
+                    l.add((p.arranque ? "boot=" : "skin=") + p.id + "\t" + p.version + "\t" + p.titulo + "\t" + p.texto + "\t" + p.necesita + "\t" + p.solo + " ");
                 } catch (Exception e) {
                     System.err.println("skin " + x.getName() + ": " + e.getMessage());
                 }
             }
         }
-        for (String s : l) System.out.println(s);
+        for (String s : l) sale.println(s);
         return aviso;
     }
 
@@ -140,6 +142,22 @@ public final class Pieles {
         aparcado();
         Pantalla.lanzar(PANTALLA, 5555, CARPETA, vez);
         return vez;
+    }
+
+    /** Si la pantalla puede actualizarse sola por Internet: "no" si la funcion que lo arranca esta anulada en su programa, "si" si es la de fabrica. Solo mira. */
+    static String actualiza(String host, int puerto) throws Exception {
+        byte[] b;
+        try (Pantalla p = new Pantalla(host, puerto).archivos()) {
+            b = p.bajar(Piel.destino(Piel.PROGRAMA));
+        }
+        return Marcha.actualiza(b);
+    }
+
+    /** Si la pantalla tiene ahora el enlace con el Screenmate: lo apunta su propio guion. */
+    private static boolean enlace() throws Exception {
+        try (Pantalla p = pantalla()) {
+            return p.sh("if [ -e /tmp/sm/b5 ] || [ -e /tmp/sm/b2 ]; then echo enlace; else echo solo; fi").contains("enlace");
+        }
     }
 
     /** La skin que lleva ahora la pantalla, o vacio si es la de siempre. */

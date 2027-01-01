@@ -6,6 +6,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 /** Lee señales del coche que da Screenmate. Solo lee, y solo dos: la marcha y la velocidad, para no tocar la pantalla en movimiento. */
+@android.annotation.TargetApi(34) // solo se usa en el Screenmate
 final class Coche {
     static final String MARCHA = "DI_gear";
     static final String[] VELOCIDADES = {"DI_vehicleSpeed", "DI_uiSpeed"}; // km/h

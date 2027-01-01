@@ -16,6 +16,8 @@ import java.util.Map;
 /** adb con la pantalla del volante: atiende una conexion cada vez y tarda un poco en volver a escuchar. Una conexion por tarea. */
 final class Pantalla implements AutoCloseable {
     private static final int CNXN = 0x4e584e43, OPEN = 0x4e45504f, OKAY = 0x59414b4f, WRTE = 0x45545257, CLSE = 0x45534c43, TROZO = 4096;
+    static final String SIN_SCREENMATE = "The steering wheel display does not answer. Turn on Steering wheel display in Screenmate Plus and wait for the link";
+    static volatile String SIN = SIN_SCREENMATE;
     private final Socket socket;
     private final DataInputStream in;
     private final OutputStream out;
@@ -23,14 +25,26 @@ final class Pantalla implements AutoCloseable {
     private int otro, suyo;
     private byte[] datos;
 
-    Pantalla(String host, int puerto) throws Exception {
+    /** De donde salen las conexiones: en un movil, de la wifi, aunque no tenga Internet y el movil prefiera los datos. */
+    interface Red { Socket nueva() throws IOException; }
+
+    static volatile Red red = Socket::new;
+
+    /** No es una pantalla de las nuestras: no sirve de nada repetir. */
+    static final class Ajena extends IOException {
+        Ajena(String m) { super(m); }
+    }
+
+    Pantalla(String host, int puerto) throws Exception { this(host, puerto, 12, 30000); }
+
+    Pantalla(String host, int puerto, int veces, int espera) throws Exception {
         Socket s = null;
         DataInputStream i = null;
         for (int n = 0; i == null; n++) {
-            s = new Socket();
+            s = red.nueva();
             try {
                 s.connect(new InetSocketAddress(host, puerto), 2000);
-                s.setSoTimeout(30000);
+                s.setSoTimeout(espera);
                 s.setTcpNoDelay(true);
                 DataInputStream d = new DataInputStream(new BufferedInputStream(s.getInputStream()));
                 s.getOutputStream().write(mensaje(CNXN, 0x01000000, TROZO, "host::\0".getBytes(StandardCharsets.UTF_8)));
@@ -40,11 +54,14 @@ final class Pantalla implements AutoCloseable {
                 int c = t.getInt(), largo = t.getInt(12);
                 if (largo < 0 || largo > 1 << 20) throw new IOException("The display sent something unexpected");
                 d.readFully(new byte[largo]);
-                if (c != CNXN) throw new IOException("The steering wheel display asks for a key");
+                if (c != CNXN) throw new Ajena("The steering wheel display asks for a key");
                 i = d;
+            } catch (Ajena e) {
+                s.close();
+                throw e;
             } catch (IOException e) { // ocupada con la conexion anterior, o aun arrancando
                 s.close();
-                if (n == 11) throw new IOException("The steering wheel display does not answer. Turn on Steering wheel display in Screenmate Plus and wait for the link");
+                if (n >= veces - 1) throw new IOException(SIN);
                 Thread.sleep(500);
             }
         }

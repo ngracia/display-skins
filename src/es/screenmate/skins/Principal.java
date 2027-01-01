@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Las skins de la pantalla del volante, todas a la vista y con icono propio. Tocar una la enseña en grande; ponerla la cambia al momento. */
+/** Las skins de la pantalla del volante, todas a la vista. Vale en el Screenmate y en un movil (Root decide como se llega a la pantalla). Tocar una la enseña en grande; ponerla la cambia al momento. */
 public final class Principal extends Activity {
     private static final int FONDO = 0xFF101114, TARJETA = 0xFF1C1E23, TEXTO = 0xFFF2F3F5, SUAVE = 0xFF9DA3AD, AZUL = 0xFF3E6AE1, GRIS = 0xFF3A3D45, ROJO = 0xFFFF6B60;
     private static final List<String> CONOCIDAS = java.util.Arrays.asList("cuadros", "noche", "pista", "zen", "gt", "grafito", "esemoderno", "eseclasico", "horizonte", "warp", "mapa", "pulso");
@@ -39,25 +39,29 @@ public final class Principal extends Activity {
     /** id.version de las que aun no se han abierto. */
     private final java.util.Set<String> nuevas = new java.util.HashSet<>();
     private final List<View> botones = new ArrayList<>();
-    /** id, titulo, descripcion y version de cada una. */
+    /** id, titulo, descripcion, version, datos que necesita y que se ve sin mapa. */
     private final List<String[]> skins = new ArrayList<>();
     /** Las imagenes de arranque, igual que las skins. */
     private final List<String[]> arranques = new ArrayList<>();
     private final View[] pestanas = new View[2];
-    private View quitar;
+    private View quitar, encontrar;
     private boolean verArranques;
     private String arrancada = "";
     private LinearLayout caja, lista;
     /** La que esta ahora en la pantalla, o vacio. */
     private String puesta = "";
-    private TextView estado;
+    private TextView estado, aviso;
+    private boolean movil;
+    /** En un movil: si hay pantalla y si le llegan datos del Screenmate. */
+    private String enlace = "";
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
         getWindow().setStatusBarColor(FONDO);
         getWindow().setNavigationBarColor(FONDO);
+        movil = !Root.enScreenmate();
         caja = vertical();
-        caja.setPadding(px(24), px(20), px(24), px(32));
+        caja.setPadding(px(movil ? 16 : 24), px(20), px(movil ? 16 : 24), px(32));
         FrameLayout centro = new FrameLayout(this);
         centro.addView(caja, new FrameLayout.LayoutParams(ancho(), -2, Gravity.CENTER_HORIZONTAL));
         ScrollView s = new ScrollView(this);
@@ -67,14 +71,28 @@ public final class Principal extends Activity {
         setContentView(s);
         caja.addView(texto("Display Skins", 28, TEXTO, true));
         caja.addView(texto("Tap one to see it bigger and put it on the steering wheel display. The car must be parked.", 16, SUAVE, false));
+        if (movil) {
+            aviso = texto("", 15, TEXTO, false);
+            aviso.setPadding(px(14), px(12), px(14), px(12));
+            aviso.setBackground(fondo(TARJETA, 16));
+            aviso.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+            LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(-1, -2);
+            l.topMargin = px(10);
+            caja.addView(aviso, l);
+            encontrar = boton("Find display", AZUL, this::buscar);
+            ((LinearLayout.LayoutParams) encontrar.getLayoutParams()).topMargin = px(10);
+            caja.addView(encontrar);
+            avisar("");
+        }
         LinearLayout fila = new LinearLayout(this);
         fila.setPadding(0, px(10), 0, 0);
         pestanas[0] = boton("Skins", AZUL, () -> seccion(false));
         pestanas[1] = boton("Startup images", GRIS, () -> seccion(true));
         quitar = boton("Back to the usual look", GRIS, this::quitar);
-        View[] vs = {pestanas[0], pestanas[1], boton("Check for new ones", GRIS, this::cargar), quitar};
+        View nuevasMirar = boton("Check for new ones", GRIS, this::cargar);
+        View[] vs = {pestanas[0], pestanas[1], nuevasMirar, quitar, boton("Display updates", GRIS, this::actualizaciones)};
         for (int i = 0; i < vs.length; i++) {
-            if (i > 0) ((LinearLayout.LayoutParams) vs[i].getLayoutParams()).leftMargin = px(i == 2 ? 40 : 12);
+            if (i > 0) ((LinearLayout.LayoutParams) vs[i].getLayoutParams()).leftMargin = px(i == 2 && !movil ? 40 : 12);
             fila.addView(vs[i]);
         }
         android.widget.HorizontalScrollView corre = new android.widget.HorizontalScrollView(this); // en media pantalla no caben
@@ -122,8 +140,8 @@ public final class Principal extends Activity {
             String aviso = "";
             for (String l : r.split("\n")) {
                 String[] x = l.split("\t");
-                if ((l.startsWith("skin=") || l.startsWith("boot=")) && x.length == 4) {
-                    (l.startsWith("boot=") ? arranques : skins).add(new String[] {x[0].substring(5), x[2], x[3], x[1]});
+                if ((l.startsWith("skin=") || l.startsWith("boot=")) && x.length == 6) {
+                    (l.startsWith("boot=") ? arranques : skins).add(new String[] {x[0].substring(5), x[2], x[3], x[1], x[4], x[5]});
                 } else {
                     aviso = l.trim();
                 }
@@ -132,7 +150,43 @@ public final class Principal extends Activity {
             pintar();
             int n = skins.size();
             decir(aviso.isEmpty() ? n + " skins, " + arranques.size() + " startup images" : n == 0 ? aviso : n + " skins, " + arranques.size() + " startup images. Could not look for new ones: " + aviso, SUAVE);
-            mirar();
+            if (movil) conectar("enlace");
+            else mirar();
+        });
+    }
+
+    /** Solo en un movil: lo que hay al otro lado y, con ello, que datos tendran las skins. */
+    private void avisar(String e) {
+        enlace = e;
+        encontrar.setVisibility(e.equals("mal") ? View.VISIBLE : View.GONE);
+        aviso.setText(e.equals("si") ? "Display found, with Screenmate connected to it: the skins show everything."
+                : e.equals("no") ? "Display found, without Screenmate. Every skin works, but some data is not shown. Each skin says which."
+                : e.equals("mal") ? "No display yet. Turn it on, connect this phone to the display's own Wi-Fi, or both to the same Wi-Fi, and tap Find display. You can look at the skins meanwhile."
+                : "Looking for the display…");
+    }
+
+    private void buscar() {
+        avisar("");
+        conectar("buscar");
+    }
+
+    private void conectar(String como) {
+        cola.execute(() -> {
+            String r;
+            try {
+                if (como.equals("buscar")) Root.pieles(this, como);
+                r = Root.pieles(this, "enlace").trim();
+            } catch (Exception e) {
+                android.util.Log.i("DisplaySkins", "display: " + e.getMessage());
+                r = "mal";
+            }
+            String q = r;
+            runOnUiThread(() -> {
+                if (isDestroyed()) return;
+                avisar(q);
+                if (!q.equals("mal")) mirar();
+                else marcar("");
+            });
         });
     }
 
@@ -267,7 +321,7 @@ public final class Principal extends Activity {
             }
         });
         LinearLayout t = vertical();
-        t.setPadding(px(24), px(20), px(24), px(20));
+        t.setPadding(px(movil ? 16 : 24), px(20), px(movil ? 16 : 24), px(20));
         t.setBackground(fondo(TARJETA, 24));
         t.addView(texto(k[1], 26, TEXTO, true));
         t.addView(texto(k[2], 17, SUAVE, false));
@@ -276,9 +330,12 @@ public final class Principal extends Activity {
             l.topMargin = px(10);
             t.addView(foto(k, noche, 1), l);
         }
+        if (!arranque) datos(t, k);
         if (arranque) t.addView(texto("It is saved in the display and you will see it the next time it starts. Stay parked and don't switch the car off until it says it is done: a cut while saving could leave the display unable to start.", 16, 0xFFFFC46B, false));
         Dialog d = new Dialog(this, android.R.style.Theme_DeviceDefault_Dialog_NoActionBar);
         LinearLayout fila = new LinearLayout(this);
+        boolean estrecho = ancho() < px(520);
+        if (estrecho) fila.setOrientation(LinearLayout.VERTICAL);
         fila.setPadding(0, px(16), 0, 0);
         fila.addView(hacerBoton(arranque ? "Save it as startup image" : "Put it on the display", AZUL, () -> {
             d.dismiss();
@@ -286,7 +343,10 @@ public final class Principal extends Activity {
             else probar(k[0], k[1]);
         }));
         View cerrar = hacerBoton("Close", GRIS, d::dismiss);
-        ((LinearLayout.LayoutParams) cerrar.getLayoutParams()).leftMargin = px(14);
+        if (estrecho) {
+            for (View v : new View[] {fila.getChildAt(0), cerrar}) v.getLayoutParams().width = -1;
+            ((LinearLayout.LayoutParams) cerrar.getLayoutParams()).topMargin = px(10);
+        } else ((LinearLayout.LayoutParams) cerrar.getLayoutParams()).leftMargin = px(14);
         fila.addView(cerrar);
         t.addView(fila);
         ScrollView s = new ScrollView(this);
@@ -299,6 +359,19 @@ public final class Principal extends Activity {
         });
         d.show();
         d.getWindow().setLayout(Math.min(ancho() - px(24), px(900)), -2);
+    }
+
+    /** Que se vera y que no si no hay Screenmate. */
+    private void datos(LinearLayout t, String[] k) {
+        boolean hay = !movil || enlace.equals("si");
+        TextView a = texto("Without Screenmate", 18, TEXTO, true);
+        a.setPadding(0, px(14), 0, px(2));
+        t.addView(a);
+        if (hay) t.addView(texto("Screenmate is connected, so you get everything. Without it:", 15, SUAVE, false));
+        t.addView(texto("✓  " + Datos.siempre(), 15, 0xFF8FDDB0, false));
+        String d = Datos.distinto(k[4]);
+        if (!d.isEmpty()) t.addView(texto("≈  " + d, 15, 0xFFFFC46B, false));
+        for (String f : Datos.falta(k[4], k[5])) t.addView(texto("✕  " + f, 15, SUAVE, false));
     }
 
     private void grabar(String id, String titulo) {
@@ -315,8 +388,18 @@ public final class Principal extends Activity {
         decir("Putting " + titulo + " on the display… Stay parked.", SUAVE);
         estado.requestRectangleOnScreen(new android.graphics.Rect(0, 0, 1, 1));
         lanzar(() -> Root.pieles(this, "probar " + id), (r, e) -> {
-            decir(e == null ? titulo + " is on the display. It stays until the display turns off." : e.getMessage(), e == null ? SUAVE : ROJO);
+            decir(e == null ? titulo + " is on the display. It stays until the display turns off." + (movil && enlace.equals("no") ? " Without Screenmate some data is not shown." : "") : e.getMessage(), e == null ? SUAVE : ROJO);
             if (e == null) marcar(id);
+        });
+    }
+
+    private void actualizaciones() {
+        decir("Checking the display's own updates…", SUAVE);
+        lanzar(() -> Root.pieles(this, "actualiza").trim(), (r, e) -> {
+            boolean mal = e != null || r.equals("si");
+            decir(e != null ? e.getMessage() : r.equals("no") ? "Automatic updates are off in this display: it cannot change its software over the Internet."
+                    : r.equals("si") ? "This display can still update itself over the Internet, and an update would remove our software. Keep it off any Wi-Fi with Internet. This app cannot turn updates off yet."
+                    : "This display has software we don't know, so we can't tell if it updates itself.", mal ? ROJO : SUAVE);
         });
     }
 

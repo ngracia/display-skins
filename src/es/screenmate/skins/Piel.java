@@ -30,6 +30,8 @@ final class Piel {
     }
 
     String id, version, base, titulo, texto;
+    /** Lo que esta skin enseña con datos del Screenmate (ver Datos), y que se ve en el sitio del mapa si no lo hay. */
+    String necesita = "power temps charge cruise cams", solo = "";
     private boolean dos;
     /** Formato 3: no es una skin sino la imagen de arranque, que va en la memoria fija. Trae el bloque entero y el programa que lo graba. */
     boolean arranque;
@@ -86,6 +88,11 @@ final class Piel {
                 case "base": p.base = v; break;
                 case "title": p.titulo = v; break;
                 case "about": p.texto = v; break;
+                case "needs":
+                    if (!v.matches("[a-z ]{1,100}")) throw new IOException("The skin is damaged");
+                    p.necesita = v;
+                    break;
+                case "alone": p.solo = v; break;
                 case "known":
                     if (!p.arranque || !v.matches("[0-9a-f]{64}")) throw new IOException("The skin is damaged");
                     p.conocidos.add(v);

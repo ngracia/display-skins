@@ -21,7 +21,11 @@ final class Root {
         throw new IOException("Turn on Allow rooted debugging in Screenmate's Developer options");
     }
 
+    /** En el Screenmate se trabaja como root; en un movil, la propia app habla con la pantalla por la wifi. */
+    static boolean enScreenmate() { return android.os.Build.MANUFACTURER.equalsIgnoreCase("Screenmate"); }
+
     static String pieles(Context c, String orden) throws Exception {
+        if (!enScreenmate()) return Movil.pieles(c, orden);
         try (Adb adb = abrir(c)) {
             String r = adb.sh("CLASSPATH=" + c.getPackageCodePath() + " app_process / es.screenmate.skins.Pieles " + orden + " 2>/dev/null");
             int i = r.lastIndexOf("result=");
@@ -33,6 +37,7 @@ final class Root {
 
     static byte[] foto(Context c, String id, boolean noche) throws Exception {
         if (!Piel.valida(id)) throw new IllegalArgumentException(id);
+        if (!enScreenmate()) return java.nio.file.Files.readAllBytes(new java.io.File(Movil.carpeta(c), id + (noche ? "-night.jpg" : "-day.jpg")).toPath());
         try (Adb adb = abrir(c)) {
             return java.util.Base64.getMimeDecoder().decode(adb.sh("base64 " + Pieles.COPIA + "/" + id + (noche ? "-night.jpg" : "-day.jpg")));
         }

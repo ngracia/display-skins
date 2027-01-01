@@ -14,7 +14,7 @@ import java.util.Set;
 
 /** Deja en la carpeta las skins que trae la app y las que haya nuevas en GitHub. No manda nada, y solo guarda lo que lleva nuestra firma. */
 final class Descarga {
-    private static final String REPO = "ngracia/display-skins";
+    private static final String REPO = "ngracia/tesla-steering-wheel-display-skins";
 
     private Descarga() {}
 
@@ -38,7 +38,7 @@ final class Descarga {
     private static byte[] recurso(String n) throws IOException {
         try (InputStream i = Descarga.class.getClassLoader().getResourceAsStream("assets/skins/" + n)) {
             if (i == null) throw new IOException("The app is damaged: " + n);
-            return i.readAllBytes();
+            return leer(i);
         }
     }
 
@@ -68,6 +68,17 @@ final class Descarga {
         return s.toString();
     }
 
+    /** readAllBytes no existe antes de Android 13. */
+    private static byte[] leer(InputStream i) throws IOException {
+        ByteArrayOutputStream o = new ByteArrayOutputStream();
+        byte[] b = new byte[16384];
+        for (int n; (n = i.read(b)) > 0; ) {
+            if (o.size() > 8 << 20) throw new IOException("The file is too large");
+            o.write(b, 0, n);
+        }
+        return o.toByteArray();
+    }
+
     private static byte[] pedir(String u) throws IOException {
         HttpURLConnection h = (HttpURLConnection) new URL(u).openConnection();
         try {
@@ -76,15 +87,9 @@ final class Descarga {
             h.setRequestProperty("User-Agent", "display-skins");
             int c = h.getResponseCode();
             if (c != 200) throw new IOException("GitHub answered with error " + c);
-            ByteArrayOutputStream o = new ByteArrayOutputStream();
             try (InputStream i = h.getInputStream()) {
-                byte[] b = new byte[16384];
-                for (int n; (n = i.read(b)) > 0; ) {
-                    if (o.size() > 8 << 20) throw new IOException("The file is too large");
-                    o.write(b, 0, n);
-                }
+                return leer(i);
             }
-            return o.toByteArray();
         } finally {
             h.disconnect();
         }
