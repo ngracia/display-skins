@@ -137,12 +137,14 @@ final class Piel {
     static String nombre(String r, Pieza p) { return (especial(r) ? "p." : "c.") + p.huella.substring(0, 16); }
 
     /**
-     * Lo que ejecuta la pantalla: pone la skin encima de la de siempre, sin escribir en su memoria fija. Si en 90 s nadie crea ok.N,
-     * o si algo falla, se reinicia y vuelve la de siempre. No hay sleep ni grep: se espera con ping.
+     * Lo que ejecuta la pantalla: pone la skin encima de la de siempre, sin escribir en su memoria fija. Si en 90 s no ha
+     * terminado bien (ok.N), o si algo falla, se reinicia y vuelve la de siempre. No hay sleep ni grep: se espera con ping.
      */
     String orden(String carpeta, String vez) {
         StringBuilder s = new StringBuilder("P=" + carpeta + "\nV=" + vez + "\ntrap \"\" 1 15\n"
                 + "vivo() { for p in /proc/[0-9]*; do n=; read n < $p/comm; case \"$n\" in zkgui*) return 0;; esac; done 2>/dev/null; return 1; }\n"
+                // viva de verdad: con su biblioteca cargada. Si no, el proceso existe pero la imagen esta congelada.
+                + "carga() { for p in /proc/[0-9]*; do n=; read n < $p/comm; case \"$n\" in zkgui*) while read a; do case \"$a\" in *libzkgui.so*) return 0;; esac; done < $p/maps;; esac; done 2>/dev/null; return 1; }\n"
                 + "(trap \"\" 1 15; ping -c 90 127.0.0.1; [ -f $P/ok.$V ] || reboot) </dev/null >/dev/null 2>&1 &\n"
                 + "A=0; vivo && A=1\nsetprop ctl.stop zkswe\nfor i in 1 2 3; do vivo || break; ping -c 2 127.0.0.1 >/dev/null; done\n");
         // El receptor de imagenes se cierra para poder cambiarlo; la pantalla lo vuelve a abrir sola.
@@ -159,8 +161,8 @@ final class Piel {
         }
         if (archivos.containsKey(RECEPTOR)) s.append(cierra);
         return s + "setprop ctl.start zkswe\nping -c 7 127.0.0.1 >/dev/null\n"
-                + "if [ $A = 1 ] && ! vivo; then echo closed > $P/mal.$V; reboot; exit 1; fi\necho " + id + " > $P/puesta\n"
+                + "if [ $A = 1 ] && ! carga; then echo closed > $P/mal.$V; reboot; exit 1; fi\necho " + id + " > $P/puesta\n"
                 // los archivos de la anterior ya no los usa nadie: la memoria de la pantalla es poca
-                + "for f in $P/[0-9]*.* $P/c.*" + (archivos.containsKey(PROGRAMA) ? " $P/p.*" : "") + "; do h=${f##*.}; case \"$h\" in " + usa + ") ;; *) rm -f $f; rm -f $P/v.$h;; esac; done 2>/dev/null\n: > $P/fin.$V\n";
+                + "for f in $P/[0-9]*.* $P/c.* $P/t.*" + (archivos.containsKey(PROGRAMA) ? " $P/p.*" : "") + "; do [ -f $f ] || continue; h=${f##*.}; case \"$h\" in " + usa + ") ;; *) rm -f $f; rm -f $P/v.$h;; esac; done 2>/dev/null\n: > $P/ok.$V\n: > $P/fin.$V\n";
     }
 }

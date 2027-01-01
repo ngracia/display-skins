@@ -25,29 +25,32 @@ final class Pantalla implements AutoCloseable {
 
     Pantalla(String host, int puerto) throws Exception {
         Socket s = null;
-        for (int i = 0; s == null; i++) {
-            Socket x = new Socket();
+        DataInputStream i = null;
+        for (int n = 0; i == null; n++) {
+            s = new Socket();
             try {
-                x.connect(new InetSocketAddress(host, puerto), 2000);
-                s = x;
-            } catch (IOException e) {
-                x.close();
-                if (i == 11) throw new IOException("The steering wheel display does not answer. Turn on Steering wheel display in Screenmate Plus and wait for the link");
+                s.connect(new InetSocketAddress(host, puerto), 2000);
+                s.setSoTimeout(30000);
+                s.setTcpNoDelay(true);
+                DataInputStream d = new DataInputStream(new BufferedInputStream(s.getInputStream()));
+                s.getOutputStream().write(mensaje(CNXN, 0x01000000, TROZO, "host::\0".getBytes(StandardCharsets.UTF_8)));
+                byte[] h = new byte[24];
+                d.readFully(h);
+                ByteBuffer t = ByteBuffer.wrap(h).order(ByteOrder.LITTLE_ENDIAN);
+                int c = t.getInt(), largo = t.getInt(12);
+                if (largo < 0 || largo > 1 << 20) throw new IOException("The display sent something unexpected");
+                d.readFully(new byte[largo]);
+                if (c != CNXN) throw new IOException("The steering wheel display asks for a key");
+                i = d;
+            } catch (IOException e) { // ocupada con la conexion anterior, o aun arrancando
+                s.close();
+                if (n == 11) throw new IOException("The steering wheel display does not answer. Turn on Steering wheel display in Screenmate Plus and wait for the link");
                 Thread.sleep(500);
             }
         }
         socket = s;
-        try {
-            s.setSoTimeout(30000);
-            s.setTcpNoDelay(true);
-            in = new DataInputStream(new BufferedInputStream(s.getInputStream()));
-            out = s.getOutputStream();
-            enviar(CNXN, 0x01000000, TROZO, "host::\0".getBytes(StandardCharsets.UTF_8));
-            if (leer() != CNXN) throw new IOException("The steering wheel display asks for a key");
-        } catch (Exception e) {
-            s.close();
-            throw e;
-        }
+        in = i;
+        out = s.getOutputStream();
     }
 
     @Override public void close() throws IOException { socket.close(); }
@@ -128,10 +131,14 @@ final class Pantalla implements AutoCloseable {
     }
 
     private void enviar(int c, int a, int b, byte[] x) throws IOException {
+        out.write(mensaje(c, a, b, x));
+        out.flush();
+    }
+
+    private static byte[] mensaje(int c, int a, int b, byte[] x) {
         int s = 0;
         for (byte y : x) s += y & 255;
-        out.write(ByteBuffer.allocate(24 + x.length).order(ByteOrder.LITTLE_ENDIAN).putInt(c).putInt(a).putInt(b).putInt(x.length).putInt(s).putInt(~c).put(x).array());
-        out.flush();
+        return ByteBuffer.allocate(24 + x.length).order(ByteOrder.LITTLE_ENDIAN).putInt(c).putInt(a).putInt(b).putInt(x.length).putInt(s).putInt(~c).put(x).array();
     }
 
     private int leer() throws IOException {
@@ -162,6 +169,7 @@ final class Pantalla implements AutoCloseable {
             hay = "\n" + p.sh("mkdir " + carpeta + " 2>/dev/null; ls " + carpeta + "; echo .") + "\n";
             puesta = hay.contains("\nbase." + s.base + "\n");
         }
+        StringBuilder mueve = new StringBuilder();
         try (Pantalla p = new Pantalla(host, puerto).archivos()) {
             if (!puesta) {
                 // Con otra skin puesta no se ven los originales, pero ya se miraron: la memoria fija no cambia sin reiniciar.
@@ -176,12 +184,19 @@ final class Pantalla implements AutoCloseable {
                 Piel.Pieza x = e.getValue();
                 String q = Piel.nombre(e.getKey(), x), marca = "v." + q.substring(2);
                 if (hay.contains("\n" + marca + "\n") && hay.contains("\n" + q + "\n")) continue; // ya se subio y se comprobo
-                p.subir(x.datos, carpeta + "/" + q);
-                if (!Piel.igual(x, p.bajar(carpeta + "/" + q))) throw new IOException("A file did not arrive well. Nothing was changed");
-                p.subir(new byte[] {'1'}, carpeta + "/" + marca);
+                // Con otro nombre: escribir sobre un archivo que la pantalla esta usando la dejaria congelada.
+                p.subir(x.datos, carpeta + "/t." + q);
+                if (!Piel.igual(x, p.bajar(carpeta + "/t." + q))) throw new IOException("A file did not arrive well. Nothing was changed");
+                mueve.append("mv ").append(carpeta).append("/t.").append(q).append(' ').append(carpeta).append('/').append(q)
+                        .append(" && : > ").append(carpeta).append('/').append(marca).append(" || echo mal; ");
                 hay += q + "\n" + marca + "\n"; // dos archivos iguales se suben una vez
             }
-            if (vez == null) return; // solo adelantar trabajo
+        }
+        if (mueve.length() > 0) try (Pantalla p = new Pantalla(host, puerto)) {
+            if (!p.sh(mueve + "echo ya").equals("ya")) throw new IOException("A file did not arrive well. Nothing was changed");
+        }
+        if (vez == null) return; // solo adelantar trabajo
+        try (Pantalla p = new Pantalla(host, puerto).archivos()) {
             p.subir(s.orden(carpeta, vez).getBytes(StandardCharsets.UTF_8), carpeta + "/pon." + vez);
         }
     }

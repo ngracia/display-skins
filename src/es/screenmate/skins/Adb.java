@@ -65,7 +65,7 @@ final class Adb implements AutoCloseable {
                     throw new IOException("Screenmate rejected the key");
                 }
             }
-            socket.setSoTimeout(20000);
+            socket.setSoTimeout(180000); // subir una skin recien arrancado todo puede pasar del minuto
         } catch (Exception e) {
             socket.close();
             throw e;

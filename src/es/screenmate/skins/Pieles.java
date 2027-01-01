@@ -23,7 +23,9 @@ public final class Pieles {
 
     public static void main(String[] a) {
         String r;
-        try {
+        COPIA.mkdirs();
+        // De una en una: dos a la vez se pisarian los archivos en la pantalla. Si el proceso muere, Android suelta el cerrojo.
+        try (java.io.RandomAccessFile f = new java.io.RandomAccessFile(new File(COPIA, "lock"), "rw"); java.nio.channels.FileLock l = f.getChannel().lock()) {
             r = "ok " + hacer(a);
         } catch (Exception e) {
             r = "error " + (e.getMessage() == null ? e.toString() : e.getMessage());
@@ -137,11 +139,6 @@ public final class Pieles {
         Pantalla.preparar(PANTALLA, 5555, s, CARPETA, vez);
         aparcado();
         Pantalla.lanzar(PANTALLA, 5555, CARPETA, vez);
-        try (Pantalla p = pantalla()) {
-            if (!p.sh(": > " + CARPETA + "/ok." + vez + "; [ -f " + CARPETA + "/fin." + vez + " ] && echo kept").endsWith("kept")) {
-                throw new IOException("The skin is no longer on the display");
-            }
-        }
         return vez;
     }
 
