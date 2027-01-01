@@ -16,7 +16,26 @@ final class PielTest {
     static volatile int visitas;
     static volatile String ejecutado = "";
 
+    /** Con "pantalla", hace de pantalla en el puerto 5555 para probar la app en un emulador. */
+    static void pantalla(String paquete) throws Exception {
+        disco.put("/tmp/smskin/base.v29", new byte[1]);
+        byte[] m = new byte[262144];
+        System.arraycopy(Piel.leer(Files.readAllBytes(Paths.get(paquete)), Piel.clave(Piel.CLAVE)).archivos.get("boot").datos, 0, m, 0, 65536);
+        disco.put("/dev/mtd/mtd4ro", m);
+        disco.put("/res/lib/libzkgui.so", Piel.leer(Files.readAllBytes(Paths.get(paquete).resolveSibling("plaid15.zip")), Piel.clave(Piel.CLAVE)).archivos.get("program").datos);
+        new Thread(() -> { // ordenes por teclado: marcha 000 004 057, enlace, solo
+            try (BufferedReader t = new BufferedReader(new InputStreamReader(System.in))) { for (String l; (l = t.readLine()) != null; ) if (l.matches("[0-9 ]{11}")) marcha = l; else enlace = l; } catch (IOException e) { /* fin */ }
+        }).start();
+        try (ServerSocket s = new ServerSocket(5555, 5, InetAddress.getLoopbackAddress())) {
+            while (true) try (Socket c = s.accept()) { atiende(c); } catch (IOException e) { /* la app ha colgado */ }
+        }
+    }
+
+    static volatile String marcha = "000 001 057", puesta = "", enlace = "solo";
+
     public static void main(String[] a) throws Exception {
+        if (a.length == 2 && a[0].equals("pantalla")) { pantalla(a[1]); return; }
+        marchas();
         KeyPairGenerator g = KeyPairGenerator.getInstance("RSA");
         g.initialize(2048);
         KeyPair k = g.generateKeyPair(), otra = g.generateKeyPair();
@@ -81,11 +100,43 @@ final class PielTest {
                 Piel q = Piel.leer(Files.readAllBytes(f.toPath()), Piel.clave(Piel.CLAVE));
                 exigir(f.getName().equals(q.id + ".zip") && q.fotos.size() == (q.arranque ? 1 : 2), f.getName());
                 if (!q.arranque) guion(q);
+                if (q.archivos.containsKey("program")) exigir(Marcha.actualiza(q.archivos.get("program").datos).equals("no"), "actualizaciones apagadas en " + q.id);
                 n++;
             }
             System.out.println("paquetes de verdad: " + n);
         }
         System.out.println("PielTest: correcto");
+    }
+
+    static void marchas() throws Exception {
+        String s = "\n000 001 057";
+        exigir(Marcha.parado(s.repeat(6) + "\n.") == Boolean.TRUE && Marcha.parado("000 000 100\n".repeat(6)) == Boolean.TRUE, "aparcado");
+        exigir(Marcha.parado(s.repeat(5) + "\n003 001 057") == Boolean.FALSE && Marcha.parado("000 004 057\n".repeat(6)) == Boolean.FALSE && Marcha.parado("000 002 057\n".repeat(6)) == Boolean.FALSE, "no aparcado");
+        exigir(Marcha.parado(".") == null && Marcha.parado(s.repeat(5)) == null && Marcha.parado("000 001 000\n".repeat(6)) == null && Marcha.parado("000 001 255\n".repeat(6)) == null, "no se sabe");
+        try (ServerSocket s1 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+            Thread t = new Thread(() -> { while (true) try (Socket c = s1.accept()) { atiende(c); } catch (EOFException | SocketException e) { if (s1.isClosed()) return; } catch (Exception e) { e.printStackTrace(); } });
+            t.setDaemon(true);
+            t.start();
+            int n = s1.getLocalPort();
+            Marcha.aparcado("127.0.0.1", n, "/tmp/smskin");
+            Marcha.aparcado("127.0.0.1", n, "/tmp/smskin");
+            marcha = "012 004 057";
+            error(() -> Marcha.aparcado("127.0.0.1", n, "/tmp/smskin"), "Park the car", "en marcha");
+            marcha = "000 001 000";
+            error(() -> Marcha.aparcado("127.0.0.1", n, "/tmp/smskin"), "does not say", "sin datos");
+            marcha = "000 001 057";
+        }
+        disco.clear();
+        // el guion de verdad, con un /proc y un lector de mentira
+        Path d = Files.createTempDirectory("marcha");
+        Files.createDirectories(d.resolve("proc/12"));
+        Files.write(d.resolve("proc/12/maps"), "b6a00000-b6b00000 rw-p 0 0 7 /res/lib/libzkgui.so\nb5f31000-b6a00000 r-xp 00000000 00:0d 77 /res/lib/libzkgui.so\n".getBytes());
+        Files.write(d.resolve("m.1"), "#!/bin/sh\necho \"$1 $2\"\n".getBytes());
+        d.resolve("m.1").toFile().setExecutable(true);
+        Process p = new ProcessBuilder("sh", "-c", Marcha.orden(d + "/m.1").replace("/proc/", d + "/proc/")).start();
+        String sale = new String(p.getInputStream().readAllBytes());
+        exigir(sale.equals(d + "/proc/12/mem b5f31000\n.\n"), "guion de la marcha: " + sale);
+        exigir(Datos.falta("power cruise map", "Road.").size() == 2 && Datos.falta("power temps charge cruise cams", "").size() == 4 && !Datos.distinto("power").isEmpty() && Datos.distinto("map").isEmpty(), "datos");
     }
 
     /** Imagen de arranque: solo sobre un bloque conocido, aparcado, con vuelta atras. El escritor de la pantalla simulada puede fallar. */
@@ -254,8 +305,14 @@ final class PielTest {
             if (q.contains("mv /tmp/smskin/t.")) {
                 for (String o : q.substring(6).split("; ")) if (o.startsWith("mv ")) { String[] x = o.split(" "); disco.put(x[2], disco.remove(x[1])); disco.put(x[6], new byte[0]); }
                 r = "ya\r\n";
-            } else if (q.contains("; ls ")) { StringBuilder b = new StringBuilder(); for (String k : disco.keySet()) if (k.startsWith("/tmp/smskin/")) b.append(k.substring(12)).append("\r\n"); r = b + ".\r\n"; }
-            else if (q.contains("/pon.")) { ejecutado = q; r = "ya\r\n"; }
+            } else if (q.contains("echo zkgui")) r = "zkgui\r\n";
+            else if (q.contains("echo lector")) { for (String k : disco.keySet()) if (k.startsWith("/tmp/smskin/m.")) r = "lector\r\n"; r += ".\r\n"; }
+            else if (q.contains("/t.marcha ")) { String[] x = q.substring(q.indexOf("mv ")).split(" "); disco.put(x[2], disco.remove(x[1])); r = "ya\r\n"; }
+            else if (q.contains("/mem ${a")) r = (marcha + "\r\n").repeat(6) + ".\r\n";
+            else if (q.contains("/tmp/sm/b5")) r = enlace + "\r\n";
+            else if (q.contains("/smskin/puesta")) r = "v=" + puesta + "\r\n";
+            else if (q.contains("; ls ")) { StringBuilder b = new StringBuilder(); for (String k : disco.keySet()) if (k.startsWith("/tmp/smskin/")) b.append(k.substring(12)).append("\r\n"); r = b + ".\r\n"; }
+            else if (q.contains("/pon.")) { ejecutado = q; byte[] g = disco.get(q.replaceAll(".*(/tmp/smskin/pon[.][0-9]+).*", "$1")); if (g != null) puesta = new String(g).replaceAll("(?s).*echo ([a-z0-9]+) > .P/puesta.*", "$1"); r = "ya\r\n"; }
             else if (q.contains("/fin.")) r = falla ? "mal\r\n.\r\n" : "fin\r\n.\r\n";
             if (q.contains("/smarranque/o")) {
                 grabadas++;
