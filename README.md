@@ -4,7 +4,7 @@ Skins and startup images for the aftermarket **instrument display that sits behi
 
 ![The app on a phone](docs/phone.png)
 
-> **Unofficial and experimental.** It is made for **one type of display** (see below), not for every display sold for these cars. Use it parked and at your own risk.
+> **Unofficial and experimental.** It is made and tested on the **TLYARD T13 Pro** (see [which displays](#which-displays-it-is-for)), not for every display sold for these cars. Use it parked and at your own risk.
 
 ## Three ways to use it
 
@@ -133,11 +133,12 @@ When Tesla shows nearby obstacles, its obstacle map is shown with it.
 
 ## Which displays it is for
 
-The display we test on, and the only one confirmed:
+**The display we test on is the TLYARD T13 Pro**, and it is the only one confirmed:
 
 | | |
 |---|---|
-| **Type** | Instrument display behind the steering wheel, for Model 3 and Model Y |
+| **Sold as** | **TLYARD T13 Pro**, 8.8", advertised for the Model 3 Highland |
+| **Type** | Instrument display behind the steering wheel |
 | **System** | FlyThings (Linux, program `zkgui`). **It is not an Android display** |
 | **Screen** | 1280 x 320, touch |
 | **Module** | `HMI_MODULE ZP_A5`, FlyThings V2.1, Allwinner T113 |
@@ -151,15 +152,18 @@ This list comes from shop listings and public projects, checked in January 2027.
 
 | Display | Advertised | Could it work? |
 |---|---|---|
-| **`HMI_MODULE ZP_A5`, 1280 x 320** | FlyThings, T113 | ✅ **Yes. This is the one we test on** |
+| **TLYARD T13 Pro** (module `ZP_A5`) | 8.8", 1280 x 320, Linux. Model 3 Highland | ✅ **Yes. This is the one we test on** |
+| [TLYARD T12 Pro](https://tlyard.com/products/model-3-y-highland-8-8-inch-touch-dashboard-screen) | 8.8", 1280 x 320 | 🟡 Good candidate: same maker and size. The module must be checked |
+| [TLYARD T3 Pro](https://tlyard.com/products/model-3-y-9-inches-front-camera-carplay-instrument-cluster) | 8.8", mounted at the air vents. Model 3 until 2023 and Model Y | 🟡 Possible candidate. The resolution and the module must be checked |
 | [Tesery 8.8"](https://www.tesery.com/products/8-8-inch-touch-screen-instrument-cluster-dashboard-display-for-model-3-y) and similar 8.8" ones from other shops | 1280 x 320, "custom Linux". Some listings say 1280 x 480 | 🟡 Possible candidate. The module must be checked |
 | [Generic 9.66" sold on Alibaba](https://www.alibaba.com/product-detail/For-Tesla-Y-Juniper-Instrument-Cluster_1601585391617.html) | 1280 x 320, Linux | 🟡 Possible candidate. The module must be checked |
 | [Tesery 9.6"](https://www.tesery.com/products/9-6-inch-instrument-cluster-dashboard-display-for-tesla-model-3-y), [Yeslak T9](https://www.yeslak.com/products/9-6-carplay-instrument-cluster-for-tesla-model-3-y-ly) | 1920 x 480, Linux | 🟠 Not with these skins: they would have to be redrawn for that size |
 | [Enhance S3XY Dash](https://github.com/oliexe/Dashborne) | 1920 x 480, FlyThings, T113 | 🟠 Same family of system, but other size and other program. Not with these skins |
 | Hansshow F9 and other 1920 x 720 displays | Linux or Android, depending on the version | ❌ No |
+| TLYARD 8.9" and 10.88" displays | Other sizes, 1920 x 720 in the 8.9" one | ❌ No |
 | Any Android display (for example 10.25" ones) | Android | ❌ No |
 
-**How to tell if yours is a candidate:** it must be 1280 x 320, and not Android. If its information screen says `ZP_A5`, open an issue with the version it shows.
+**How to tell if yours is a candidate:** it must be 1280 x 320, and not Android. The same model can also be sold under other brands. If its information screen says `ZP_A5`, open an issue with the version it shows.
 
 ## Display updates
 
