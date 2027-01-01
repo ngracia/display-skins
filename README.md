@@ -27,7 +27,7 @@ The skins are the same in the three cases. What changes is how much data reaches
 
 Without Screenmate Plus, or with its **Steering wheel display** option off, the display behaves as if there were no Screenmate.
 
-## What works without Screenmate
+## What works without Screenmate or Commander
 
 | Data | Display alone | With Screenmate and Screenmate Plus | With Commander (planned) |
 |---|:---:|:---:|:---:|
