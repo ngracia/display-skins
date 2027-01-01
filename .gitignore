@@ -1,0 +1,15 @@
+# Herramientas y resultados
+.sdk/
+build/
+.DS_Store
+.idea/
+*.iml
+
+# Claves: no subir nunca
+keystore/
+*.p12
+*.jks
+*.keystore
+*.key
+clave.txt
+.sdk
