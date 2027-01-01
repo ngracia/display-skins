@@ -2,9 +2,9 @@
 
 **Unofficial** app for the **Screenmate One** (Android 14) that changes the look of an aftermarket **steering wheel display** in a Tesla: pick a skin, tap it, and it is on the display a few seconds later. It also changes the display's startup image.
 
-![Classic + map, one of the skins](docs/classicmap.jpg)
+![The app, with every skin](docs/app.png)
 
-> **Version 1.0, experimental.** Made for one car, a 2025 Model 3, and tested there **while parked**. The skins marked *New look* below have not been driven yet. It uses root access on Screenmate. Use it parked and at your own risk.
+> **Version 1.0, experimental.** Made for one car, a 2025 Model 3, and tested there **while parked**. The skins marked *New* below have not been driven yet. It uses root access on Screenmate. Use it parked and at your own risk.
 
 ## Which display it is for
 
@@ -46,33 +46,164 @@ The display already gets the basic data from the car by itself. The rest arrives
 
 **The map is not ready yet.** The skins have its place prepared, and the map in the pictures is an example. Until Screenmate sends it, the skins show the car or an empty space.
 
-## Skins
+## Available skins
 
-| Skin | What it is |
+**15 skins**, all with a night and a day version. They come inside the app.
+
+| | Skin | What it is |
+|---:|---|---|
+| 1 | [**Classic + map**](#classic--map) · New | Today's look, with a place for the map over the car. **Map in development.** |
+| 2 | [**Plaid v15**](#plaid-v15) · New | The current Model S Plaid cluster: speed ring, map on the left, round blinker cameras. **Map in development.** |
+| 3 | [**Plaid road**](#plaid-road) · New | The earlier Plaid cluster, with the road and your car in the middle. **Map in development.** |
+| 4 | [**Explorer**](#explorer) | Map contour lines, trip data first. |
+| 5 | [**Grand Tour**](#grand-tour) | Classic dial with a red needle, 0 to 260. |
+| 6 | [**Graphite**](#graphite) | Brushed dark metal. Close to today's look. |
+| 7 | [**Horizon**](#horizon) | A road into the sunset. |
+| 8 | [**Modern S**](#modern-s) | Flat and quiet, with the lane ahead drawn in blue. |
+| 9 | [**Night sky**](#night-sky) | Deep blue with stars. |
+| 10 | [**Plaid**](#plaid) | Dark tartan with a red power bar. |
+| 11 | [**Pulse**](#pulse) | The ring around the speed fills up as you go faster. |
+| 12 | [**Signature**](#signature) | Round dial with power climbing on its right side, like the classic Model S. |
+| 13 | [**Track**](#track) | Race-style power bars and big numbers. |
+| 14 | [**Warp**](#warp) | Stars stretching at light speed. |
+| 15 | [**Zen**](#zen) | No boxes, huge speed. The calmest at night. |
+
+*The pictures are drawings with example data, not photos. Left: night. Right: day.*
+
+### Classic + map
+
+**The map does not work yet:** the one in the picture is an example, and for now you see the car and the tyre pressures. When it is ready, it will cover the car only with a destination set, with arrival time and battery on arrival at the top, and a tap will switch between both.
+
+| Night | Day |
 |---|---|
-| **Classic + map** (*New look*) | Cards with the data, like our usual look. With a destination set, the map covers the car, with arrival time and battery on arrival at the top. Tap it to switch between the map and the tyre pressures |
-| **Plaid v15** (*New look*) | Inspired by the current Model S Plaid: a ring with speed on the left and power on the right, map on the left and round turn signal cameras |
-| **Plaid road** (*New look*) | Inspired by the earlier Plaid: the road in the middle, map on the left, speed on the right. **The road and the car are a drawing.** It does not show the cars or objects around you |
-| **Plaid, Signature, Modern S, Graphite, Grand Tour, Horizon, Explorer, Night sky, Track, Pulse, Warp, Zen** | Twelve more, all with the same data and a day and a night version |
+| ![Classic + map, night](docs/skins/classicmap-night.jpg) | ![Classic + map, day](docs/skins/classicmap-day.jpg) |
 
-![Plaid v15](docs/plaid15.jpg)
+### Plaid v15
 
-![Plaid road](docs/plaidroad.jpg)
+Speed on the left of the ring and power on the right, white going up and green for regeneration. Always dark, like the original.
 
-*Drawings with example data, not photos.*
+| Night | Day |
+|---|---|
+| ![Plaid v15, night](docs/skins/plaid15-night.jpg) | ![Plaid v15, day](docs/skins/plaid15-day.jpg) |
+
+### Plaid road
+
+**The road and the car are a drawing.** It does not show the cars or objects around you. Always dark.
+
+| Night | Day |
+|---|---|
+| ![Plaid road, night](docs/skins/plaidroad-night.jpg) | ![Plaid road, day](docs/skins/plaidroad-day.jpg) |
+
+### Explorer
+
+Map contour lines, trip data first.
+
+| Night | Day |
+|---|---|
+| ![Explorer, night](docs/skins/mapa-night.jpg) | ![Explorer, day](docs/skins/mapa-day.jpg) |
+
+### Grand Tour
+
+Classic dial with a red needle, 0 to 260.
+
+| Night | Day |
+|---|---|
+| ![Grand Tour, night](docs/skins/gt-night.jpg) | ![Grand Tour, day](docs/skins/gt-day.jpg) |
+
+### Graphite
+
+Brushed dark metal. Close to today's look.
+
+| Night | Day |
+|---|---|
+| ![Graphite, night](docs/skins/grafito-night.jpg) | ![Graphite, day](docs/skins/grafito-day.jpg) |
+
+### Horizon
+
+A road into the sunset.
+
+| Night | Day |
+|---|---|
+| ![Horizon, night](docs/skins/horizonte-night.jpg) | ![Horizon, day](docs/skins/horizonte-day.jpg) |
+
+### Modern S
+
+Flat and quiet, with the lane ahead drawn in blue.
+
+| Night | Day |
+|---|---|
+| ![Modern S, night](docs/skins/esemoderno-night.jpg) | ![Modern S, day](docs/skins/esemoderno-day.jpg) |
+
+### Night sky
+
+Deep blue with stars.
+
+| Night | Day |
+|---|---|
+| ![Night sky, night](docs/skins/noche-night.jpg) | ![Night sky, day](docs/skins/noche-day.jpg) |
+
+### Plaid
+
+Dark tartan with a red power bar.
+
+| Night | Day |
+|---|---|
+| ![Plaid, night](docs/skins/cuadros-night.jpg) | ![Plaid, day](docs/skins/cuadros-day.jpg) |
+
+### Pulse
+
+The ring around the speed fills up as you go faster.
+
+| Night | Day |
+|---|---|
+| ![Pulse, night](docs/skins/pulso-night.jpg) | ![Pulse, day](docs/skins/pulso-day.jpg) |
+
+### Signature
+
+Round dial with power climbing on its right side, like the classic Model S.
+
+| Night | Day |
+|---|---|
+| ![Signature, night](docs/skins/eseclasico-night.jpg) | ![Signature, day](docs/skins/eseclasico-day.jpg) |
+
+### Track
+
+Race-style power bars and big numbers.
+
+| Night | Day |
+|---|---|
+| ![Track, night](docs/skins/pista-night.jpg) | ![Track, day](docs/skins/pista-day.jpg) |
+
+### Warp
+
+Stars stretching at light speed.
+
+| Night | Day |
+|---|---|
+| ![Warp, night](docs/skins/warp-night.jpg) | ![Warp, day](docs/skins/warp-day.jpg) |
+
+### Zen
+
+No boxes, huge speed. The calmest at night.
+
+| Night | Day |
+|---|---|
+| ![Zen, night](docs/skins/zen-night.jpg) | ![Zen, day](docs/skins/zen-day.jpg) |
 
 ## Startup images
 
 The image the display shows when it turns on: **Red**, **Silver** or **White**.
 
-![Startup images in the app](docs/app-startup-images.png)
+| Red | Silver | White |
+|---|---|---|
+| ![Red](docs/skins/bootred-night.jpg) | ![Silver](docs/skins/bootsilver-night.jpg) | ![White](docs/skins/bootwhite-night.jpg) |
 
 **This is different from a skin: it is written to the display's permanent memory.** That block also holds data the display needs to start, so a power cut while saving could leave it **unable to start**. The app only does it in P, only over an image it knows, reads it back afterwards and puts the old one back if something failed. Do not switch the car off until it says **Done**.
 
 ## Install
 
-1. Copy `display-skins.apk` to Screenmate, open it and allow the install.
-2. Open **Display Skins**. When Screenmate asks **"Allow USB debugging?"**, tick **Always allow** and accept.
+1. Download `display-skins.apk` from [Releases](https://github.com/ngracia/display-skins/releases), copy it to Screenmate, open it and allow the install.
+2. Open **Display Skins**. When Screenmate asks **"Allow USB debugging?"**, tick **Always allow** and accept. If the question does not appear, restart Screenmate and open the app again.
 3. The skins appear. They come inside the app, so it works without Internet.
 
 **Security:** "Allow rooted debugging" gives full control of Screenmate to the apps and computers you authorise. Only accept ones you recognise.
@@ -92,6 +223,7 @@ The image the display shows when it turns on: **Red**, **Silver** or **White**.
 - It changes nothing unless the car is **in P and stopped**. It checks twice: before preparing the skin and right before the change.
 - Every package is **signed**. One that is damaged, changed or not signed by us is rejected.
 - Each file is read back from the display and compared before it is used.
+- A file that the display is using is never written over.
 - If the display's program does not start with the new skin, the display restarts by itself with the usual look.
 - It writes nothing to the car's CAN bus. From the car it only reads the gear and the speed.
 - Its only Internet connection is to GitHub, to look for new skins. It sends no data about you or the car.
@@ -118,7 +250,7 @@ The first build creates a signing key in `keystore/`. **Keep a copy and never up
 
 ## Tested
 
-- [x] Loading Classic + map and Plaid v15 on the real display, parked.
+- [x] Loading Classic + map, Plaid v15 and Plaid road on the real display, parked, also one after another.
 - [x] Recognising the skin and the startup image that are on the display.
 - [x] Damaged packages, failed uploads and failed saves, on a simulated display.
 - [ ] Driving with the three new looks: gear D, round turn signal cameras, day version, tapping the map.
