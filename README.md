@@ -104,7 +104,9 @@ The speed is never covered.
 
 ![The front camera goes from the display to Screenmate](docs/front-camera.jpg)
 
-**What you need, besides Screenmate and Screenmate Plus:** a front camera connected to the display's own camera input. Many of these displays offer one as an accessory. Tesla's front camera is not used.
+**What you need, besides Screenmate and Screenmate Plus:** a front camera connected to the display's own camera input. Many of these displays offer one as an accessory.
+
+**Why not Tesla's own front camera?** Tesla started to offer a front camera in the Model 3 with the 2026 models. Our test car is an earlier one and did not come with it, so we use the one connected to the display.
 
 **When it appears**
 
