@@ -46,7 +46,7 @@ Without Screenmate Plus, or with its **Steering wheel display** option off, the 
 
 When something has no data, the skin still installs and works: that part is hidden, or taken from the display itself as with the power.
 
-### Skin by skin, without Screenmate
+### Skin by skin, without Screenmate or Commander
 
 | Skin | Works | Approximate | Not shown |
 |---|---|---|---|
