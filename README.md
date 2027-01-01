@@ -23,7 +23,7 @@ The skins are the same in the three cases. What changes is how much data reaches
 | App | What it does |
 |---|---|
 | **Display Skins** (this one) | Puts skins and startup images on the display |
-| **[Screenmate Plus](https://github.com/ngracia/screenmate-plus)** | Sends the car data and the turn signal cameras to the display, and shows the display's front camera on Screenmate |
+| **[Screenmate Plus](https://github.com/ngracia/screenmate-plus)** | Sends the car data and the turn signal cameras to the display, and shows the display's front camera on Tesla's screen |
 
 Without Screenmate Plus, or with its **Steering wheel display** option off, the display behaves as if there were no Screenmate.
 
@@ -41,7 +41,7 @@ Without Screenmate Plus, or with its **Steering wheel display** option off, the 
 | Charging power and time left | Hidden | ✓ | To be studied |
 | Cruise set speed, automatic high beam, hands-on-wheel warning | Hidden | ✓ | To be studied |
 | Turn signal cameras, on the display | Hidden | ✓ | ✕ |
-| Front camera, if you have one wired to the display | On the display | On Screenmate's screen, needs a version after 0.16 | On the display |
+| Front camera, if you have one wired to the display | On the display | On Tesla's screen, through Screenmate. Needs a version after 0.16 | On the display |
 | Map, next turn, arrival | Hidden | **In development** | ✕ |
 
 When something has no data, the skin still installs and works: that part is hidden, or taken from the display itself as with the power.
@@ -100,9 +100,9 @@ The speed is never covered.
 
 ### Front camera on Screenmate
 
-**Shows on Screenmate's big screen the front camera that is wired to the steering wheel display**, next to Tesla's side and rear cameras, when you are moving slowly.
+**Shows on Tesla's big screen, through Screenmate, the front camera that is wired to the steering wheel display**, next to Tesla's side and rear cameras, when you are moving slowly.
 
-![The front camera goes from the display to Screenmate](docs/front-camera.jpg)
+![The front camera is wired to the steering wheel display, which sends the picture over the private Wi-Fi to the Screenmate box, which is wired to Tesla's screen](docs/front-camera.jpg)
 
 **What you need, besides Screenmate and Screenmate Plus:** a front camera connected to the display's own camera input. Many of these displays offer one as an accessory.
 
@@ -121,7 +121,7 @@ The speed is never covered.
 
 When Tesla shows nearby obstacles, its obstacle map is shown with it.
 
-**How it works:** the display reads its camera and sends the pictures to Screenmate over the private Wi-Fi link, at 960 x 540 and about 25 pictures a second. While it is used this way, the display does not open its own camera page, so the speed stays visible. Without Screenmate, the camera can still be seen on the display itself.
+**How it works:** the display reads its camera and sends the pictures to the Screenmate box over the private Wi-Fi link, at 960 x 540 and about 25 pictures a second. Screenmate, connected by cable, shows them on Tesla's screen. While it is used this way, the display does not open its own camera page, so the speed stays visible. Without Screenmate, the camera can still be seen on the display itself.
 
 **To turn it on:** in Screenmate Plus, turn on **Steering wheel display** and then **Front camera from the display**.
 
