@@ -16,7 +16,7 @@ import java.util.Map;
 /** adb con la pantalla del volante: atiende una conexion cada vez y tarda un poco en volver a escuchar. Una conexion por tarea. */
 final class Pantalla implements AutoCloseable {
     private static final int CNXN = 0x4e584e43, OPEN = 0x4e45504f, OKAY = 0x59414b4f, WRTE = 0x45545257, CLSE = 0x45534c43, TROZO = 4096;
-    static final String SIN_SCREENMATE = "The steering wheel display does not answer. Turn on Steering wheel display in Screenmate Plus and wait for the link";
+    static final String SIN_SCREENMATE = "The steering wheel display does not answer. Turn on Link to the display in TwinMate and wait for the link";
     static volatile String SIN = SIN_SCREENMATE;
     private final Socket socket;
     private final DataInputStream in;

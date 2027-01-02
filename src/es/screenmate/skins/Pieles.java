@@ -16,7 +16,7 @@ import java.util.Map;
 public final class Pieles {
     static final String CARPETA = "/tmp/smskin";
     static File COPIA = new File("/data/local/tmp/display-skins");
-    /** La pantalla, en la red propia que monta Screenmate Plus. Movil pone aqui la que encuentra en la wifi. */
+    /** La pantalla, en la red propia que monta TwinMate. Movil pone aqui la que encuentra en la wifi. */
     static volatile String PANTALLA = "10.77.0.2";
 
     interface Parado { void mirar() throws Exception; }

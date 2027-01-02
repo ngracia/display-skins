@@ -3,7 +3,7 @@ package es.screenmate.skins;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Que enseña una skin con la pantalla sola y que necesita al Screenmate con Screenmate Plus. Sale de las lineas needs y alone del paquete. */
+/** Que enseña una skin con la pantalla sola y que necesita al Screenmate con TwinMate. Sale de las lineas needs y alone del paquete. */
 final class Datos {
     private Datos() {}
 
