@@ -11,7 +11,7 @@ Skins and startup images for the aftermarket **instrument display that sits behi
 | | What you need | What you get | Status |
 |---|---|---|---|
 | **Display alone** | An Android phone on the same Wi-Fi as the display | Every skin, with the data the display already gets from the car | New in 1.2. Tested with a simulated display, **not yet on a real one** |
-| **With Screenmate One** | Screenmate One **and the [Screenmate Plus](https://github.com/ngracia/screenmate-plus) app. Both are needed** | The same, plus smoother power, temperatures, charging, cruise speed, [turn signal cameras](#turn-signal-cameras) and the [front camera on Screenmate](#front-camera-on-screenmate) | Works. The front camera needs a Screenmate Plus newer than the published 0.16 |
+| **With Screenmate One** | Screenmate One **and the [Screenmate Plus](https://github.com/ngracia/screenmate-plus) app. Both are needed** | The same, plus smoother power, temperatures, charging, cruise speed and [turn signal cameras](#turn-signal-cameras) | Works |
 | **With S3XY Commander** | S3XY Commander plugged into the car | Extra car data, in a similar way to how the S3XY Dash gets its data from the Commander. **No cameras and no map** | **Planned. Not available yet** |
 
 The skins are the same in the three cases. What changes is how much data reaches them.
@@ -23,11 +23,11 @@ The skins are the same in the three cases. What changes is how much data reaches
 | App | What it does |
 |---|---|
 | **Display Skins** (this one) | Puts skins and startup images on the display |
-| **[Screenmate Plus](https://github.com/ngracia/screenmate-plus)** | Sends the car data and the turn signal cameras to the display, and shows the display's front camera on Tesla's screen |
+| **[Screenmate Plus](https://github.com/ngracia/screenmate-plus)** | Sends the car data and the turn signal cameras to the display |
 
 Without Screenmate Plus, or with its **Steering wheel display** option off, the display behaves as if there were no Screenmate.
 
-## What works without Screenmate or Commander
+## What works without Screenmate
 
 | Data | Display alone | With Screenmate and Screenmate Plus | With Commander (planned) |
 |---|:---:|:---:|:---:|
@@ -41,12 +41,11 @@ Without Screenmate Plus, or with its **Steering wheel display** option off, the 
 | Charging power and time left | Hidden | ✓ | To be studied |
 | Cruise set speed, automatic high beam, hands-on-wheel warning | Hidden | ✓ | To be studied |
 | Turn signal cameras, on the display | Hidden | ✓ | ✕ |
-| Front camera, if you have one wired to the display | On the display | On Tesla's screen, through Screenmate. Needs a version after 0.16 | On the display |
 | Map, next turn, arrival | Hidden | **In development** | ✕ |
 
 When something has no data, the skin still installs and works: that part is hidden, or taken from the display itself as with the power.
 
-### Skin by skin, without Screenmate or Commander
+### Skin by skin, without Screenmate
 
 | Skin | Works | Approximate | Not shown |
 |---|---|---|---|
@@ -57,11 +56,9 @@ When something has no data, the skin still installs and works: that part is hidd
 
 The app shows this same list when you open each skin.
 
-## Cameras, with Screenmate and Screenmate Plus
+## Turn signal cameras
 
-*The pictures in this section are drawings, not photos.*
-
-### Turn signal cameras
+**They need Screenmate One and Screenmate Plus.** *The pictures in this section are drawings, not photos.*
 
 **When you turn on an indicator, the display shows the camera of that side**, and hides it when you turn the indicator off. It uses the car's own cameras: there is nothing to install.
 
@@ -98,40 +95,7 @@ The speed is never covered.
 - The right-hand picture has failed at times.
 - The mirror shape of the Plaid skins has not been seen with real indicators yet.
 
-### Front camera on Screenmate
-
-**Shows on Tesla's big screen, through Screenmate, the front camera that is wired to the steering wheel display**, next to Tesla's side and rear cameras, when you are moving slowly.
-
-![The front camera is wired to the steering wheel display, which sends the picture over the private Wi-Fi to the Screenmate box, which is wired to Tesla's screen](docs/front-camera.jpg)
-
-**What you need, besides Screenmate and Screenmate Plus:** a front camera connected to the display's own camera input. Many of these displays offer one as an accessory.
-
-**Why not Tesla's own front camera?** Tesla started to offer a front camera in the Model 3 with the 2026 models. Our test car is an earlier one and did not come with it, so we use the one connected to the display.
-
-**When it appears**
-
-| Situation | What happens |
-|---|---|
-| You select **D** while stopped | The front camera appears together with Tesla's cameras |
-| You go above **20 km/h** | It goes away by itself |
-| You slow down below **10 km/h** | It comes back |
-| You are in **R** | Rear view first. Tap the picture to switch between rear and front |
-| You press the **camera button** on the steering wheel | Shows or hides it, along with Tesla's cameras |
-| You select **P** | It closes |
-
-When Tesla shows nearby obstacles, its obstacle map is shown with it.
-
-**How it works:** the display reads its camera and sends the pictures to the Screenmate box over the private Wi-Fi link, at 960 x 540 and about 25 pictures a second. Screenmate, connected by cable, shows them on Tesla's screen. While it is used this way, the display does not open its own camera page, so the speed stays visible. Without Screenmate, the camera can still be seen on the display itself.
-
-**To turn it on:** in Screenmate Plus, turn on **Steering wheel display** and then **Front camera from the display**.
-
-**Limits**
-
-- **It is not in the published Screenmate Plus 0.16.** It works in our test version and will come in a later one.
-- To open Tesla's cameras when you select D, Screenmate Plus taps the **Camera** icon on Tesla's bar, so that icon must be there.
-- A weak Wi-Fi signal can make the picture less smooth.
-
-**Both cameras are an aid, not a safety system.** The pictures arrive with some delay: always use your mirrors and look around. No picture is saved or sent to the Internet.
+**The camera is an aid, not a safety system.** The picture arrives with some delay: always use your mirrors and look around. No picture is saved or sent to the Internet.
 
 ## Which displays it is for
 
