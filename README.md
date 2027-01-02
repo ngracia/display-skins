@@ -391,11 +391,19 @@ No boxes, huge speed. The calmest at night.
 
 ## Startup images
 
-The image the display shows when it turns on: **Red**, **Silver** or **White**.
+The image the display shows when it turns on: **Red**, **Silver** or **White**, or one of three designs for **Model 3** and **Model Y**.
 
 | Red | Silver | White |
 |---|---|---|
 | ![Red](docs/skins/bootred-night.jpg) | ![Silver](docs/skins/bootsilver-night.jpg) | ![White](docs/skins/bootwhite-night.jpg) |
+
+| | Model 3 | Model Y |
+|---|---|---|
+| **Badge** | ![Badge, Model 3](docs/skins/bootbadge3-night.jpg) | ![Badge, Model Y](docs/skins/bootbadgey-night.jpg) |
+| **Outline and name** | ![Outline and name, Model 3](docs/skins/bootmodel3-night.jpg) | ![Outline and name, Model Y](docs/skins/bootmodely-night.jpg) |
+| **Outline** | ![Outline, Model 3](docs/skins/bootline3-night.jpg) | ![Outline, Model Y](docs/skins/bootliney-night.jpg) |
+
+The outlines are our own drawing, so they are approximate. **The six Model 3 and Model Y images have not been tried on a real display yet.**
 
 **This is different from a skin: it is written to the display's permanent memory.** That block also holds data the display needs to start, so a power cut while saving could leave it **unable to start**. The app only does it in P, only over an image it knows, reads it back afterwards and puts the old one back if something failed. Do not switch the car off until it says **Done**.
 
