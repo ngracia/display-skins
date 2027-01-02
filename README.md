@@ -11,7 +11,7 @@ Skins and startup images for the aftermarket **instrument display that sits behi
 | | What you need | What you get | Status |
 |---|---|---|---|
 | **Display alone** | An Android phone on the same Wi-Fi as the display | Every skin, with the data the display already gets from the car | New in 1.2. Tested with a simulated display, **not yet on a real one** |
-| **With Screenmate One** | Screenmate One **and the [TwinMate](https://github.com/ngracia/twinmate) app. Both are needed** | The same, plus smoother power, temperatures, charging, cruise speed and [turn signal cameras](#turn-signal-cameras) | Works |
+| **With Screenmate One** | Screenmate One **and the [TwinMate](https://github.com/ngracia/twinmate) app. Both are needed** | The same, plus smoother power, temperatures, charging, cruise speed and [turn signal cameras](#turn-signal-cameras) | **Being tested** |
 | **With S3XY Commander** | S3XY Commander plugged into the car | The same skins, with extra car data, in a similar way to how the S3XY Dash gets its data from the Commander. No camera pictures and no map. See [With S3XY Commander](#with-s3xy-commander) | **Expected to work. Not available yet** |
 
 The skins are the same in the three cases. What changes is how much data reaches them.
@@ -58,7 +58,7 @@ Speed, gear, battery level, tyres, doors, lights and indicators need nothing fro
 
 ### Why TwinMate is needed with Screenmate
 
-> **TwinMate is not public yet**, so its link does not open for now. Until then, use the skins with the [display alone](#what-works-without-screenmate-or-commander).
+> 🧪 **TwinMate is being tested.** Version 0.1 is a first test version and has not been installed in a car yet. You can use the skins with the [display alone](#what-works-without-screenmate-or-commander) meanwhile.
 
 **Screenmate One alone sends nothing to the display.** TwinMate is the app that does it: it creates the private Wi-Fi link, reads the car data and the pictures, and sends them. Display Skins only changes the look.
 
