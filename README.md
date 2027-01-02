@@ -18,7 +18,7 @@ The skins are the same in the three cases. What changes is how much data reaches
 
 ### Why TwinMate is needed
 
-> **TwinMate is not public yet**, so its link does not open for now. Until then, use the skins with the [display alone](#what-works-without-screenmate).
+> **TwinMate is not public yet**, so its link does not open for now. Until then, use the skins with the [display alone](#what-works-without-screenmate-or-commander).
 
 **Screenmate One alone sends nothing to the display.** TwinMate is the app that does it: it creates the private Wi-Fi link, reads the car data and the pictures, and sends them. Display Skins only changes the look.
 
@@ -29,7 +29,7 @@ The skins are the same in the three cases. What changes is how much data reaches
 
 Without TwinMate, or with its **Link to the display** option off, the display behaves as if there were no Screenmate.
 
-## What works without Screenmate
+## What works without Screenmate or Commander
 
 | Data | Display alone | With Screenmate and TwinMate | With Commander (planned) |
 |---|:---:|:---:|:---:|
@@ -47,7 +47,7 @@ Without TwinMate, or with its **Link to the display** option off, the display be
 
 When something has no data, the skin still installs and works: that part is hidden, or taken from the display itself as with the power.
 
-### Skin by skin, without Screenmate
+### Skin by skin, without Screenmate or Commander
 
 | Skin | Works | Approximate | Not shown |
 |---|---|---|---|
