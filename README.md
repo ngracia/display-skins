@@ -18,11 +18,43 @@ The skins are the same in the three cases. What changes is how much data reaches
 
 ### With S3XY Commander
 
-**The skins are not only for Screenmate: they are expected to work with S3XY Commander too**, without Screenmate One or TwinMate. The Commander already reads the car's data, so the plan is to take from it what the display does not get by itself: power, temperatures, charging and cruise speed.
+**It can be done: the Commander gives the data the skins need.** The skins are not only for Screenmate. They are expected to work with the Commander too, without Screenmate One or TwinMate.
 
-- **It is not available yet, and nothing has been tested with a real Commander.**
-- All 15 skins are expected to work, without changing them.
-- **Turn signal cameras and the map are not expected.** They are pictures, and the Commander is expected to give data only. The indicator arrows still work, because the display gets them from the car.
+- **Confirmed, from public sources (January 2027):** the Commander shares live car data with other apps. Enhance explains it in [its own guide](https://www.enhauto.com/blogs/all/scanmytesla-and-other-apps), and the open projects listed below read it.
+- **Not done yet:** our part, which takes that data to the display. We have not tested it with a real Commander, so it is **not available yet**.
+
+**What each part of a skin would use**
+
+| In the skin | Commander data | Bluetooth | Wi-Fi |
+|---|---|:---:|:---:|
+| Power, used and recovered energy | Battery voltage and current. The energy is worked out from them | ✓ | ✓ |
+| Battery temperature | Highest and lowest cell temperature | ✓ | ✓ |
+| Cabin temperature | Cabin temperature estimated by the car | ✕ | ✓ |
+| Charging power | Battery voltage and current while charging | ✓ | ✓ |
+| Charging time left | Not sent. It can be estimated from the energy missing and the power | ≈ | ≈ |
+| Cruise set speed | Set speed of the cruise control | ✕ | ✓ |
+| Automatic high beam | Whether it is turned on | ✓ | ✓ |
+| Hands-on-wheel warning | Autopilot hands-on state | ✓ | ✓ |
+| Arrival time and battery on arrival | Minutes to arrival and energy at arrival. Needs Enhance's Tesla API add-on | ✓ | ✕ |
+| Map and next turn | Not in the data found | ✕ | ✕ |
+| Turn signal cameras | Not in the data found: it is car data, not video | ✕ | ✕ |
+
+✓ the data is there. ≈ can be estimated. ✕ not found. The Bluetooth column comes from a project checked in a Model 3. The Wi-Fi column comes from the public list of Tesla signals, last updated in 2023: **on newer cars, such as the 2024 Model 3, each one must be checked**.
+
+Speed, gear, battery level, tyres, doors, lights and indicators need nothing from the Commander: the display already gets them from the car.
+
+**What is still to be solved**
+
+- The Commander's Wi-Fi accepts **one device at a time**, so ScanMyTesla or a similar app could not be used at the same moment. Over Bluetooth, Enhance's own app has to be closed.
+- How the data reaches the display: directly over Wi-Fi, or through an Android phone.
+
+**Where this comes from**
+
+- [Enhance: linking other apps with the Commander](https://www.enhauto.com/blogs/all/scanmytesla-and-other-apps)
+- [S3XYCommander](https://github.com/niklaswa/S3XYCommander): about 130 values over Bluetooth, around 10 times a second
+- [S3XY-candump](https://github.com/tumik/S3XY-candump): raw car data over Wi-Fi, tested on a 2022 Model 3
+- [S3XY Commander Dashboard](https://github.com/belotte55/s3xy-commander-dashboard): an iPhone dashboard that uses the Bluetooth data
+- [model3dbc](https://github.com/joshwardell/model3dbc): public list of Tesla signals
 
 ### Why TwinMate is needed with Screenmate
 
@@ -39,23 +71,24 @@ Without TwinMate, or with its **Link to the display** option off, the display be
 
 ## What works without Screenmate or Commander
 
-| Data | Display alone | With Screenmate and TwinMate | With Commander (expected, not tested) |
+| Data | Display alone | With Screenmate and TwinMate | With Commander (not available yet) |
 |---|:---:|:---:|:---:|
 | Speed, gear, speed limit | ✓ | ✓ | ✓ |
 | Battery level, range | ✓ | ✓ | ✓ |
 | Tyre pressures, open doors and boot | ✓ | ✓ | ✓ |
 | Lights, indicators, blind spot, seat belts | ✓ | ✓ | ✓ |
 | Outside temperature, time, odometer, trip | ✓ | ✓ | ✓ |
-| Motor power, used and recovered energy | ≈ slower, approximate | ✓ | Expected |
-| Battery and cabin temperature | Hidden | ✓ | Expected |
-| Charging power and time left | Hidden | ✓ | Expected |
-| Cruise set speed, automatic high beam, hands-on-wheel warning | Hidden | ✓ | Expected |
+| Motor power, used and recovered energy | ≈ slower, approximate | ✓ | Possible |
+| Battery and cabin temperature | Hidden | ✓ | Possible |
+| Charging power and time left | Hidden | ✓ | Possible |
+| Cruise set speed, automatic high beam, hands-on-wheel warning | Hidden | ✓ | Possible |
 | Turn signal cameras, on the display | Hidden | ✓ | ✕ |
-| Map, next turn, arrival | Hidden | **In development** | ✕ |
+| Map and next turn | Hidden | **In development** | ✕ |
+| Arrival time and battery on arrival | Hidden | **In development** | Possible |
 
 When something has no data, the skin still installs and works: that part is hidden, or taken from the display itself as with the power.
 
-"Expected" means planned and not tested yet.
+"Possible" means that the Commander gives that data, but our part is not made yet. Details in [With S3XY Commander](#with-s3xy-commander).
 
 ### Skin by skin, without Screenmate or Commander
 
