@@ -58,7 +58,7 @@ Speed, gear, battery level, tyres, doors, lights and indicators need nothing fro
 
 ### Why TwinMate is needed with Screenmate
 
-> 🧪 **TwinMate is being tested.** Version 0.1 is a first test version and has not been installed in a car yet. You can use the skins with the [display alone](#what-works-without-screenmate-or-commander) meanwhile.
+> 🧪 **TwinMate is being tested.** It is a test version, installed in our car for the first time on 2 January 2027. You can use the skins with the [display alone](#what-works-without-screenmate-or-commander) meanwhile.
 
 **Screenmate One alone sends nothing to the display.** TwinMate is the app that does it: it creates the private Wi-Fi link, reads the car data and the pictures, and sends them. Display Skins only changes the look.
 
@@ -83,7 +83,7 @@ Without TwinMate, or with its **Link to the display** option off, the display be
 | Charging power and time left | Hidden | ✓ | Possible |
 | Cruise set speed, automatic high beam, hands-on-wheel warning | Hidden | ✓ | Possible |
 | Turn signal cameras, on the display | Hidden | ✓ | ✕ |
-| Map and next turn | Hidden | **In development** | ✕ |
+| Map and next turn | Hidden | **Being tested** | ✕ |
 | Arrival time and battery on arrival | Hidden | **In development** | Possible |
 
 When something has no data, the skin still installs and works: that part is hidden, or taken from the display itself as with the power.
@@ -138,6 +138,7 @@ The speed is never covered.
 - It needs a skin or our v29 look. The display's factory pages do not have it.
 - If Tesla does not show its camera, there is nothing to send.
 - The right-hand picture has failed at times.
+- **There are no pictures until Screenmate and the display have started and found each other.** From a Screenmate that was off, that took almost 2 minutes in our car; with both already awake, 6 seconds. See [the times, and how to shorten them](https://github.com/ngracia/twinmate#how-long-it-takes-to-start).
 - The mirror shape of the Plaid skins has not been seen with real indicators yet.
 
 **The camera is an aid, not a safety system.** The picture arrives with some delay: always use your mirrors and look around. No picture is saved or sent to the Internet.
@@ -188,9 +189,9 @@ The app **cannot switch them on or off yet**: that means changing the display's 
 
 | | Skin | What it is |
 |---:|---|---|
-| 1 | [**Classic + map**](#classic--map) · New | Today's look, with a place for the map over the car. **Map in development.** |
-| 2 | [**Plaid v15**](#plaid-v15) · New | The current Model S Plaid cluster: speed ring, map on the left, round blinker cameras. **Map in development.** |
-| 3 | [**Plaid road**](#plaid-road) · New | The earlier Plaid cluster, with the road and your car in the middle. **Map in development.** |
+| 1 | [**Classic + map**](#classic--map) · New | Today's look, with a place for the map over the car. **Map being tested.** |
+| 2 | [**Plaid v15**](#plaid-v15) · New | The current Model S Plaid cluster: speed ring, map on the left, round blinker cameras. **Map being tested.** |
+| 3 | [**Plaid road**](#plaid-road) · New | The earlier Plaid cluster, with the road and your car in the middle. **Map being tested.** |
 | 4 | [**Explorer**](#explorer) | Map contour lines, trip data first. |
 | 5 | [**Grand Tour**](#grand-tour) | Classic dial with a red needle, 0 to 260. |
 | 6 | [**Graphite**](#graphite) | Brushed dark metal. Close to today's look. |
@@ -210,7 +211,7 @@ The app **cannot switch them on or off yet**: that means changing the display's 
 
 ### Classic + map
 
-**The map does not work yet:** the one in the picture is an example, and for now you see the car and the tyre pressures. When it is ready, it will cover the car only with a destination set, with arrival time and battery on arrival at the top, and a tap will switch between both.
+**The map is being tested:** the one in the picture is an example. With TwinMate and a destination set in Tesla's own navigation, it covers the car when you start moving, and a tap switches between both. We have seen it work in the car while parked, but too slow. This version looks for a new map picture twice as often; **it has not been tried in the car yet**. Battery on arrival is still missing.
 
 | Night | Day |
 |---|---|
