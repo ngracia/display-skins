@@ -19,7 +19,7 @@ final class Datos {
     static List<String> falta(String necesita, String solo) {
         List<String> l = new ArrayList<>();
         if (tiene(necesita, "map")) l.add("Map and arrival time (still in development)." + (solo.trim().isEmpty() ? "" : " " + solo.trim()));
-        if (tiene(necesita, "cams")) l.add("Turn signal cameras on the display, and its front camera on Tesla's screen");
+        if (tiene(necesita, "cams")) l.add("Turn signal cameras on the display");
         if (tiene(necesita, "cruise")) l.add("Cruise set speed");
         if (tiene(necesita, "charge")) l.add("Charging power and time left");
         if (tiene(necesita, "temps")) l.add("Battery and cabin temperature");
