@@ -12,11 +12,19 @@ Skins and startup images for the aftermarket **instrument display that sits behi
 |---|---|---|---|
 | **Display alone** | An Android phone on the same Wi-Fi as the display | Every skin, with the data the display already gets from the car | New in 1.2. Tested with a simulated display, **not yet on a real one** |
 | **With Screenmate One** | Screenmate One **and the [TwinMate](https://github.com/ngracia/twinmate) app. Both are needed** | The same, plus smoother power, temperatures, charging, cruise speed and [turn signal cameras](#turn-signal-cameras) | Works |
-| **With S3XY Commander** | S3XY Commander plugged into the car | Extra car data, in a similar way to how the S3XY Dash gets its data from the Commander. **No cameras and no map** | **Planned. Not available yet** |
+| **With S3XY Commander** | S3XY Commander plugged into the car | The same skins, with extra car data, in a similar way to how the S3XY Dash gets its data from the Commander. No camera pictures and no map. See [With S3XY Commander](#with-s3xy-commander) | **Expected to work. Not available yet** |
 
 The skins are the same in the three cases. What changes is how much data reaches them.
 
-### Why TwinMate is needed
+### With S3XY Commander
+
+**The skins are not only for Screenmate: they are expected to work with S3XY Commander too**, without Screenmate One or TwinMate. The Commander already reads the car's data, so the plan is to take from it what the display does not get by itself: power, temperatures, charging and cruise speed.
+
+- **It is not available yet, and nothing has been tested with a real Commander.**
+- All 15 skins are expected to work, without changing them.
+- **Turn signal cameras and the map are not expected.** They are pictures, and the Commander is expected to give data only. The indicator arrows still work, because the display gets them from the car.
+
+### Why TwinMate is needed with Screenmate
 
 > **TwinMate is not public yet**, so its link does not open for now. Until then, use the skins with the [display alone](#what-works-without-screenmate-or-commander).
 
@@ -31,21 +39,23 @@ Without TwinMate, or with its **Link to the display** option off, the display be
 
 ## What works without Screenmate or Commander
 
-| Data | Display alone | With Screenmate and TwinMate | With Commander (planned) |
+| Data | Display alone | With Screenmate and TwinMate | With Commander (expected, not tested) |
 |---|:---:|:---:|:---:|
 | Speed, gear, speed limit | ✓ | ✓ | ✓ |
 | Battery level, range | ✓ | ✓ | ✓ |
 | Tyre pressures, open doors and boot | ✓ | ✓ | ✓ |
 | Lights, indicators, blind spot, seat belts | ✓ | ✓ | ✓ |
 | Outside temperature, time, odometer, trip | ✓ | ✓ | ✓ |
-| Motor power, used and recovered energy | ≈ slower, approximate | ✓ | To be studied |
-| Battery and cabin temperature | Hidden | ✓ | To be studied |
-| Charging power and time left | Hidden | ✓ | To be studied |
-| Cruise set speed, automatic high beam, hands-on-wheel warning | Hidden | ✓ | To be studied |
+| Motor power, used and recovered energy | ≈ slower, approximate | ✓ | Expected |
+| Battery and cabin temperature | Hidden | ✓ | Expected |
+| Charging power and time left | Hidden | ✓ | Expected |
+| Cruise set speed, automatic high beam, hands-on-wheel warning | Hidden | ✓ | Expected |
 | Turn signal cameras, on the display | Hidden | ✓ | ✕ |
 | Map, next turn, arrival | Hidden | **In development** | ✕ |
 
 When something has no data, the skin still installs and works: that part is hidden, or taken from the display itself as with the power.
+
+"Expected" means planned and not tested yet.
 
 ### Skin by skin, without Screenmate or Commander
 
@@ -60,7 +70,7 @@ The app shows this same list when you open each skin.
 
 ## Turn signal cameras
 
-**They need Screenmate One and TwinMate.** *The pictures in this section are drawings, not photos.*
+**All 15 skins have them. They need Screenmate One and TwinMate.** *The pictures are drawings, not photos.* These are some examples; [each skin](#available-skins) has its own.
 
 **When you turn on an indicator, the display shows the camera of that side**, and hides it when you turn the indicator off. It uses the car's own cameras: there is nothing to install.
 
@@ -161,7 +171,9 @@ The app **cannot switch them on or off yet**: that means changing the display's 
 | 14 | [**Warp**](#warp) | Stars stretching at light speed. |
 | 15 | [**Zen**](#zen) | No boxes, huge speed. The calmest at night. |
 
-*The pictures are drawings with example data, not photos. Left: night. Right: day.*
+*The pictures are drawings with example data, not photos. Each skin shows its night and day versions and, below, the left and right turn signal cameras.*
+
+**The cameras need Screenmate One and TwinMate.** With the display alone, or with S3XY Commander, the skin looks like the first two pictures.
 
 ### Classic + map
 
@@ -171,6 +183,10 @@ The app **cannot switch them on or off yet**: that means changing the display's 
 |---|---|
 | ![Classic + map, night](docs/skins/classicmap-night.jpg) | ![Classic + map, day](docs/skins/classicmap-day.jpg) |
 
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Classic + map, left turn signal camera](docs/turn/classicmap-left.jpg) | ![Classic + map, right turn signal camera](docs/turn/classicmap-right.jpg) |
+
 ### Plaid v15
 
 Speed on the left of the ring and power on the right, white going up and green for regeneration. Always dark, like the original.
@@ -178,6 +194,10 @@ Speed on the left of the ring and power on the right, white going up and green f
 | Night | Day |
 |---|---|
 | ![Plaid v15, night](docs/skins/plaid15-night.jpg) | ![Plaid v15, day](docs/skins/plaid15-day.jpg) |
+
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Plaid v15, left turn signal camera](docs/turn/plaid15-left.jpg) | ![Plaid v15, right turn signal camera](docs/turn/plaid15-right.jpg) |
 
 ### Plaid road
 
@@ -187,6 +207,10 @@ Speed on the left of the ring and power on the right, white going up and green f
 |---|---|
 | ![Plaid road, night](docs/skins/plaidroad-night.jpg) | ![Plaid road, day](docs/skins/plaidroad-day.jpg) |
 
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Plaid road, left turn signal camera](docs/turn/plaidroad-left.jpg) | ![Plaid road, right turn signal camera](docs/turn/plaidroad-right.jpg) |
+
 ### Explorer
 
 Map contour lines, trip data first.
@@ -194,6 +218,10 @@ Map contour lines, trip data first.
 | Night | Day |
 |---|---|
 | ![Explorer, night](docs/skins/mapa-night.jpg) | ![Explorer, day](docs/skins/mapa-day.jpg) |
+
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Explorer, left turn signal camera](docs/turn/mapa-left.jpg) | ![Explorer, right turn signal camera](docs/turn/mapa-right.jpg) |
 
 ### Grand Tour
 
@@ -203,6 +231,10 @@ Classic dial with a red needle, 0 to 260.
 |---|---|
 | ![Grand Tour, night](docs/skins/gt-night.jpg) | ![Grand Tour, day](docs/skins/gt-day.jpg) |
 
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Grand Tour, left turn signal camera](docs/turn/gt-left.jpg) | ![Grand Tour, right turn signal camera](docs/turn/gt-right.jpg) |
+
 ### Graphite
 
 Brushed dark metal. Close to today's look.
@@ -210,6 +242,10 @@ Brushed dark metal. Close to today's look.
 | Night | Day |
 |---|---|
 | ![Graphite, night](docs/skins/grafito-night.jpg) | ![Graphite, day](docs/skins/grafito-day.jpg) |
+
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Graphite, left turn signal camera](docs/turn/grafito-left.jpg) | ![Graphite, right turn signal camera](docs/turn/grafito-right.jpg) |
 
 ### Horizon
 
@@ -219,6 +255,10 @@ A road into the sunset.
 |---|---|
 | ![Horizon, night](docs/skins/horizonte-night.jpg) | ![Horizon, day](docs/skins/horizonte-day.jpg) |
 
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Horizon, left turn signal camera](docs/turn/horizonte-left.jpg) | ![Horizon, right turn signal camera](docs/turn/horizonte-right.jpg) |
+
 ### Modern S
 
 Flat and quiet, with the lane ahead drawn in blue.
@@ -226,6 +266,10 @@ Flat and quiet, with the lane ahead drawn in blue.
 | Night | Day |
 |---|---|
 | ![Modern S, night](docs/skins/esemoderno-night.jpg) | ![Modern S, day](docs/skins/esemoderno-day.jpg) |
+
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Modern S, left turn signal camera](docs/turn/esemoderno-left.jpg) | ![Modern S, right turn signal camera](docs/turn/esemoderno-right.jpg) |
 
 ### Night sky
 
@@ -235,6 +279,10 @@ Deep blue with stars.
 |---|---|
 | ![Night sky, night](docs/skins/noche-night.jpg) | ![Night sky, day](docs/skins/noche-day.jpg) |
 
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Night sky, left turn signal camera](docs/turn/noche-left.jpg) | ![Night sky, right turn signal camera](docs/turn/noche-right.jpg) |
+
 ### Plaid
 
 Dark tartan with a red power bar.
@@ -242,6 +290,10 @@ Dark tartan with a red power bar.
 | Night | Day |
 |---|---|
 | ![Plaid, night](docs/skins/cuadros-night.jpg) | ![Plaid, day](docs/skins/cuadros-day.jpg) |
+
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Plaid, left turn signal camera](docs/turn/cuadros-left.jpg) | ![Plaid, right turn signal camera](docs/turn/cuadros-right.jpg) |
 
 ### Pulse
 
@@ -251,6 +303,10 @@ The ring around the speed fills up as you go faster.
 |---|---|
 | ![Pulse, night](docs/skins/pulso-night.jpg) | ![Pulse, day](docs/skins/pulso-day.jpg) |
 
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Pulse, left turn signal camera](docs/turn/pulso-left.jpg) | ![Pulse, right turn signal camera](docs/turn/pulso-right.jpg) |
+
 ### Signature
 
 Round dial with power climbing on its right side, like the classic Model S.
@@ -258,6 +314,10 @@ Round dial with power climbing on its right side, like the classic Model S.
 | Night | Day |
 |---|---|
 | ![Signature, night](docs/skins/eseclasico-night.jpg) | ![Signature, day](docs/skins/eseclasico-day.jpg) |
+
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Signature, left turn signal camera](docs/turn/eseclasico-left.jpg) | ![Signature, right turn signal camera](docs/turn/eseclasico-right.jpg) |
 
 ### Track
 
@@ -267,6 +327,10 @@ Race-style power bars and big numbers.
 |---|---|
 | ![Track, night](docs/skins/pista-night.jpg) | ![Track, day](docs/skins/pista-day.jpg) |
 
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Track, left turn signal camera](docs/turn/pista-left.jpg) | ![Track, right turn signal camera](docs/turn/pista-right.jpg) |
+
 ### Warp
 
 Stars stretching at light speed.
@@ -275,6 +339,10 @@ Stars stretching at light speed.
 |---|---|
 | ![Warp, night](docs/skins/warp-night.jpg) | ![Warp, day](docs/skins/warp-day.jpg) |
 
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Warp, left turn signal camera](docs/turn/warp-left.jpg) | ![Warp, right turn signal camera](docs/turn/warp-right.jpg) |
+
 ### Zen
 
 No boxes, huge speed. The calmest at night.
@@ -282,6 +350,10 @@ No boxes, huge speed. The calmest at night.
 | Night | Day |
 |---|---|
 | ![Zen, night](docs/skins/zen-night.jpg) | ![Zen, day](docs/skins/zen-day.jpg) |
+
+| Left turn signal | Right turn signal |
+|---|---|
+| ![Zen, left turn signal camera](docs/turn/zen-left.jpg) | ![Zen, right turn signal camera](docs/turn/zen-right.jpg) |
 
 ## Startup images
 
