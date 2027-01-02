@@ -391,7 +391,7 @@ No boxes, huge speed. The calmest at night.
 
 ## Startup images
 
-The image the display shows when it turns on: **Red**, **Silver** or **White**, or one of three designs for **Model 3** and **Model Y**.
+The image the display shows when it turns on: **Red**, **Silver** or **White**, one of three designs for **Model 3** and **Model Y**, or a **red Model 3**.
 
 | Red | Silver | White |
 |---|---|---|
@@ -403,7 +403,13 @@ The image the display shows when it turns on: **Red**, **Silver** or **White**, 
 | **Outline and name** | ![Outline and name, Model 3](docs/skins/bootmodel3-night.jpg) | ![Outline and name, Model Y](docs/skins/bootmodely-night.jpg) |
 | **Outline** | ![Outline, Model 3](docs/skins/bootline3-night.jpg) | ![Outline, Model Y](docs/skins/bootliney-night.jpg) |
 
-The outlines are our own drawing, so they are approximate. **The six Model 3 and Model Y images have not been tried on a real display yet.**
+| Model 3 red |
+|---|
+| ![Model 3 red](docs/skins/bootcar3-night.jpg) |
+
+The outlines are our own drawing, so they are approximate. **The seven Model 3 and Model Y images have not been tried on a real display yet.**
+
+**Picture credits for Model 3 red:** the car is an edited picture that appears to be a Tesla press photo. We do not own it, and the MIT licence does not cover it. If you hold the rights and want it removed, open an issue. The wheel covers come from [this public domain (CC0) photo](https://commons.wikimedia.org/wiki/File:24_Tesla_Model_3_Long_Range.jpg).
 
 **This is different from a skin: it is written to the display's permanent memory.** That block also holds data the display needs to start, so a power cut while saving could leave it **unable to start**. The app only does it in P, only over an image it knows, reads it back afterwards and puts the old one back if something failed. Do not switch the car off until it says **Done**.
 
