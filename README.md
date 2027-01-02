@@ -11,25 +11,27 @@ Skins and startup images for the aftermarket **instrument display that sits behi
 | | What you need | What you get | Status |
 |---|---|---|---|
 | **Display alone** | An Android phone on the same Wi-Fi as the display | Every skin, with the data the display already gets from the car | New in 1.2. Tested with a simulated display, **not yet on a real one** |
-| **With Screenmate One** | Screenmate One **and the [Screenmate Plus](https://github.com/ngracia/screenmate-plus) app. Both are needed** | The same, plus smoother power, temperatures, charging, cruise speed and [turn signal cameras](#turn-signal-cameras) | Works |
+| **With Screenmate One** | Screenmate One **and the [TwinMate](https://github.com/ngracia/twinmate) app. Both are needed** | The same, plus smoother power, temperatures, charging, cruise speed and [turn signal cameras](#turn-signal-cameras) | Works |
 | **With S3XY Commander** | S3XY Commander plugged into the car | Extra car data, in a similar way to how the S3XY Dash gets its data from the Commander. **No cameras and no map** | **Planned. Not available yet** |
 
 The skins are the same in the three cases. What changes is how much data reaches them.
 
-### Why Screenmate Plus is needed
+### Why TwinMate is needed
 
-**Screenmate One alone sends nothing to the display.** Screenmate Plus is the app that does it: it creates the private Wi-Fi link, reads the car data and the pictures, and sends them. Display Skins only changes the look.
+> **TwinMate is not public yet**, so its link does not open for now. Until then, use the skins with the [display alone](#what-works-without-screenmate).
+
+**Screenmate One alone sends nothing to the display.** TwinMate is the app that does it: it creates the private Wi-Fi link, reads the car data and the pictures, and sends them. Display Skins only changes the look.
 
 | App | What it does |
 |---|---|
 | **Display Skins** (this one) | Puts skins and startup images on the display |
-| **[Screenmate Plus](https://github.com/ngracia/screenmate-plus)** | Sends the car data and the turn signal cameras to the display |
+| **[TwinMate](https://github.com/ngracia/twinmate)** | Sends the car data and the turn signal cameras to the display |
 
-Without Screenmate Plus, or with its **Steering wheel display** option off, the display behaves as if there were no Screenmate.
+Without TwinMate, or with its **Link to the display** option off, the display behaves as if there were no Screenmate.
 
 ## What works without Screenmate
 
-| Data | Display alone | With Screenmate and Screenmate Plus | With Commander (planned) |
+| Data | Display alone | With Screenmate and TwinMate | With Commander (planned) |
 |---|:---:|:---:|:---:|
 | Speed, gear, speed limit | ✓ | ✓ | ✓ |
 | Battery level, range | ✓ | ✓ | ✓ |
@@ -58,7 +60,7 @@ The app shows this same list when you open each skin.
 
 ## Turn signal cameras
 
-**They need Screenmate One and Screenmate Plus.** *The pictures in this section are drawings, not photos.*
+**They need Screenmate One and TwinMate.** *The pictures in this section are drawings, not photos.*
 
 **When you turn on an indicator, the display shows the camera of that side**, and hides it when you turn the indicator off. It uses the car's own cameras: there is nothing to install.
 
@@ -80,12 +82,12 @@ The app shows this same list when you open each skin.
 
 The speed is never covered.
 
-**How it works:** Tesla shows its side camera on the car's screen when you indicate. Screenmate Plus finds that window in the picture, cuts out only the camera and sends it to the display. Measured while parked, the first picture takes about half a second and then it runs at about 30 pictures a second.
+**How it works:** Tesla shows its side camera on the car's screen when you indicate. TwinMate finds that window in the picture, cuts out only the camera and sends it to the display. Measured while parked, the first picture takes about half a second and then it runs at about 30 pictures a second.
 
 **To turn it on**
 
 1. In Tesla's settings, turn on the blind spot camera that opens with the indicators.
-2. In Screenmate Plus, turn on **Steering wheel display**.
+2. In TwinMate, turn on **Link to the display**.
 3. Optional: turn off Screenmate's own turn signal camera window, to see it only on the display.
 
 **Limits**
@@ -307,7 +309,7 @@ The display's own Wi-Fi has no Internet. If the phone asks whether to stay conne
 
 ### On Screenmate One
 
-1. **Install [Screenmate Plus](https://github.com/ngracia/screenmate-plus) first. It is required**, and turn on **Steering wheel display**. It makes the private Wi-Fi link to the display; without it, Display Skins cannot reach the display from Screenmate.
+1. **Install [TwinMate](https://github.com/ngracia/twinmate) first. It is required**, and turn on **Link to the display**. It makes the private Wi-Fi link to the display; without it, Display Skins cannot reach the display from Screenmate.
 2. Turn on **USB debugging** and **Allow rooted debugging** in Developer options.
 3. Copy `display-skins.apk` to Screenmate, open it and allow the install.
 4. Open **Display Skins**. When Screenmate asks **"Allow USB debugging?"**, tick **Always allow** and accept. If the question does not appear, restart Screenmate and open the app again.
